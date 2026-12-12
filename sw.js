@@ -1,4 +1,4 @@
-const CACHE='training-tracker-v4';
+const CACHE='training-tracker-v6';
 const ASSETS=['./','./index.html','./manifest.json','./icon-180.png','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install',event=>{
@@ -12,7 +12,7 @@ self.addEventListener('install',event=>{
 self.addEventListener('activate',event=>{
   event.waitUntil(
     caches.keys()
-      .then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key))))
+      .then(keys=>Promise.all(keys.filter(key=>key.startsWith("training-tracker-")&&key!==CACHE).map(key=>caches.delete(key))))
       .then(()=>self.clients.claim())
   );
 });
@@ -23,6 +23,7 @@ self.addEventListener('fetch',event=>{
     event.respondWith(
       fetch(event.request)
         .then(response=>{
+          if(!response.ok)return response;
           const copy=response.clone();
           caches.open(CACHE).then(cache=>cache.put('./index.html',copy));
           return response;
@@ -35,7 +36,8 @@ self.addEventListener('fetch',event=>{
     caches.match(event.request).then(cached=>{
       if(cached) return cached;
       return fetch(event.request).then(response=>{
-        const copy=response.clone();
+        if(!response.ok)return response;
+          const copy=response.clone();
         caches.open(CACHE).then(cache=>cache.put(event.request,copy));
         return response;
       });
