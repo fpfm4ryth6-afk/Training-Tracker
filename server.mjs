@@ -24,6 +24,12 @@ http.createServer(async(req,res)=>{
  try{
  res.setHeader("X-Content-Type-Options","nosniff");res.setHeader("Referrer-Policy","no-referrer");
  const path=req.url==='/'?'/index.html':req.url;
+ if(req.method==='GET'&&/^\/clips\/[a-zA-Z0-9_-]+\.mp4$/.test(path)){
+ const file=join(www,path);
+ if(!fs.existsSync(file))return send(404);
+ const bytes=fs.readFileSync(file);
+ res.writeHead(200,{'Content-Type':'video/mp4','Content-Length':bytes.length,'Cache-Control':'no-cache'});res.end(bytes);return
+ }
  if(Object.hasOwn(types,path)&&req.method==='GET'){
  const content=fs.readFileSync(join(www,path));res.writeHead(200,{'Content-Type':types[path],'Cache-Control':'no-cache'});res.end(content);return
  }

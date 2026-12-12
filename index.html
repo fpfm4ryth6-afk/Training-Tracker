@@ -123,6 +123,34 @@ dialog::backdrop{background:#0b152d70}body:has(dialog[open]){overflow:hidden}
 .levelCard .minutes{position:static;float:right;line-height:46px;margin:4px 0 0 5px}
 .levelCard .levelDetails summary{padding-right:0}
 #shareApp{color:var(--blue)}
+#planList .shortPlan{padding:10px 15px 0}
+.shortPlan .pick>svg:first-child{width:42px;height:42px;padding:10px;background:var(--pale);border-radius:13px}
+#interval:not(:empty){margin-bottom:10px}.newExercise{padding:10px 0}
+.newExercise .form,.newExercise .main{margin-top:14px}.newExercise textarea{min-height:110px}
+.searchControls{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:6px;margin:6px 0 10px}
+.searchControls select,.searchControls input{height:46px;padding:7px}.searchControls select{font-size:15px}
+.picker .matches{background:white;border-radius:14px;border:1px solid var(--line);overflow:auto;max-height:42dvh;padding:8px 10px;overscroll-behavior:contain}
+.optionRow{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.optionRow .info{flex:0 0 40px}.optionRow .swapChoice{flex:1;justify-content:space-between}
+.smallHelp{padding:11px 9px;background:var(--pale);font-size:14px;border-radius:10px}
+.chooseExercise>summary{color:var(--blue);font-size:14px}
+.chooseExercise .searchControls{grid-template-columns:1fr}
+#content .optionRow .titleLine b{font-size:15px}
+.runner{text-align:center;background:white;border-radius:22px;padding:20px 14px}
+.runner h2{margin-top:12px;overflow-wrap:anywhere}
+.bigTimer{font-size:clamp(52px,15vw,80px);font-weight:750;color:var(--blue);font-variant-numeric:tabular-nums;letter-spacing:-2px}
+.runnerHelp .help{text-align:left;margin:0}.runnerHelp summary{font-size:14px;color:var(--blue)}
+.roundChoice{display:flex;align-items:center;gap:12px;min-height:46px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}
+.roundChoice input{width:20px;height:20px;accent-color:var(--blue)}
+@media(max-width:365px){.searchControls{grid-template-columns:1fr}.shortPlan .pick>svg:first-child{display:none}.runner{padding:16px 10px}.picker .matches{max-height:36dvh}}
+.motion{position:relative;width:min(100%,264px,44vh);aspect-ratio:8/5;margin:6px auto 10px;background:#eff4ff;border-radius:12px;overflow:hidden}
+.motion video{display:block;width:100%;height:100%;object-fit:contain}
+.motion .motionControl{position:absolute;bottom:0;right:0;width:44px;height:44px;padding:0;color:white}
+.motionControl svg{display:block;width:31px;height:31px;padding:8px;background:#162958de;border-radius:50%}
+.motionControl:focus-visible{outline:2px solid var(--blue);outline-offset:-3px;border-radius:50%}
+.stillHelp{margin:6px 0}.stillHelp span{display:block}.smallHelp p{white-space:pre-line}.smallHelp{line-height:1.5;overflow-wrap:anywhere}
+.runnerHelp .motion{width:min(100%,218px,40vh)}
+
 </style>
 </head>
 <body>
@@ -168,7 +196,7 @@ dialog::backdrop{background:#0b152d70}body:has(dialog[open]){overflow:hidden}
 </div>
 <div class="heroText"><div class="eyebrow" id="dayTag"></div><h2 id="dayTitle"></h2><div class="heroInfo" id="metrics"></div></div></div>
 <details id="prep"><summary></summary><div id="prepText"></div></details>
-<div class="row sectionTitle"><h2>Übungen</h2><button id="progress" class="link"></button></div><div class="track"><div id="fill"></div></div>
+<div id="interval"></div><div class="row sectionTitle"><h2>Übungen</h2><button id="progress" class="link"></button></div><div class="track"><div id="fill"></div></div>
 <div id="exercises"></div>
 <button id="overview" class="wide">Wochenübersicht &amp; Verlauf</button>
 </section>
@@ -189,7 +217,7 @@ dialog::backdrop{background:#0b152d70}body:has(dialog[open]){overflow:hidden}
 <details class="card group"><summary>Training zurücksetzen</summary>
 <button id="uncheck">Häkchen entfernen</button><button id="clear" class="red">Heutige Werte löschen</button></details>
 <p class="muted">Deine Daten liegen in diesem Browser. Zum Weitergeben der App reicht der Link. Verschicke dein persönliches Backup nur an eigene Geräte.</p>
-<p class="muted">Training Tracker · Version 8</p>
+<p class="muted">Training Tracker · Version 10</p>
 </section>
 </main>
 <footer><div id="quick"><div id="undo" hidden><span id="saved" role="status"></span><button id="back">Rückgängig</button></div>
@@ -379,7 +407,7 @@ function increasedWeightToday(){
 }
 const makeId=()=>"x"+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2));
 function node(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
-function setText(sets){return sets.map(s=>`${s.s}. ${fmtNum(s.kg)} kg × ${s.reps}${s.rir===null?"":` · RIR ${fmtNum(s.rir)}`}`).join(" | ")}
+function setText(sets,x){if(x?.seconds)return sets.map(v=>v.s+'. '+v.reps+' s'+(x.side?' je Seite':'')).join(' | ');return sets.map(s=>`${s.s}. ${fmtNum(s.kg)} kg × ${s.reps}${s.rir===null?"":` · RIR ${fmtNum(s.rir)}`}`).join(" | ")}
 function dateText(date){return new Intl.DateTimeFormat("de-DE",{day:"2-digit",month:"2-digit",year:"2-digit"}).format(new Date(date+"T12:00:00"))}
 function dayStats(d){let done=0,total=0;for(let i=0;i<workouts[d].length;i++){const x=workouts[d][i];total+=x.s;done+=sessionSets(ymd(),d,i).filter(s=>s.s<=x.s).length}return {done,total}}
 // Home plan. The last number is the rest after a set, in seconds.
@@ -444,14 +472,18 @@ const gymHelp={
  "Seated Calf Raise":"Stell die Fußballen auf die Plattform. Hebe die Fersen und senke sie langsam wieder.",
  "Hanging Leg Raise":"Hänge stabil an der Stange. Heb die Beine durch Anspannen des Bauchs ohne Schwung an und senke sie langsam."
 };
-const hintFor=x=>x.help||Object.hasOwn(gymHelp,x.n)&&gymHelp[x.n]||"";
-const target=x=>x.r+(x.side?" je Seite":" Wdh.");
-const weighted=x=>!["body","band"].includes(x.mode);
+const hintFor=x=>x.help||catalog[codeOf(x.n)]?.[2]||Object.hasOwn(gymHelp,x.n)&&gymHelp[x.n]||"";
+const target=x=>(x.r.split("–")[0]===x.r.split("–")[1]?x.r.split("–")[0]:x.r)+(x.seconds?" s":x.side?"":" Wdh.")+(x.side?" je Seite":"");
+const weighted=x=>!x.seconds&&!["body","band"].includes(x.mode);
 
 // Coordinates are head, shoulder, hip, near knee/foot, elbow/hand, optional far knee/foot and elbow/hand.
 function sketch(code){
- const kind=code;code=({air:"squat",slow:"squat",split:"lunge",pausepush:"push",holdrow:"row"})[code]||code;
+ const kind=code;code=({biceps:"hammer",air:"squat",slow:"squat",split:"lunge",pausepush:"push",holdrow:"row"})[code]||code;
  const poses={
+ hammer:[[55,14,55,27,55,51,47,67,44,84,38,44,38,61,63,67,66,84,72,44,72,61],[55,14,55,27,55,51,47,67,44,84,38,44,36,26,63,67,66,84,72,44,74,26]],
+ march:[[55,14,55,27,55,51,55,67,55,84,45,43,59,49],[55,14,55,27,55,51,77,51,77,69,67,39,73,25,55,68,55,84,43,43,27,34]],
+ jack:[[55,16,55,29,55,53,51,68,50,84,38,43,35,59,59,68,60,84,72,43,75,59],[55,16,55,29,55,53,38,66,19,84,30,18,43,5,72,66,91,84,80,18,67,5]],
+ skater:[[39,22,44,35,51,55,30,67,21,84,31,45,44,55,71,68,88,84,69,38,83,47],[71,22,66,35,59,55,80,67,89,84,79,45,66,55,39,68,22,84,41,38,27,47]],
  stand:[[56,13,55,26,55,49,55,66,55,84,71,29,86,30],[54,25,48,38,33,59,61,60,62,84,64,39,80,40]].reverse(),
  wall:[[59,15,55,28,47,51,42,68,38,84,71,28,87,28],[76,19,70,30,58,51,48,68,38,84,74,45,87,28]],
  bench:[[20,49,32,55,69,55,91,55,91,83,42,69,42,46],[20,49,32,55,69,55,91,55,91,83,32,36,32,17]],
@@ -492,11 +524,11 @@ function sketch(code){
  if(q!=null)h+=line([s,t,q,r,y,z],4,back);
  h+=line([a,b,k,l,f,g],5.5,code==="dog"||code==="bug"?blue:dark)+line([s,t,hx,hy],4)+dot(hx,hy,6.6,dark);
  h+=code==="cat"?'<path d="M78 50 Q60 '+(i?25:68)+' 41 51" fill="none" stroke="'+dark+'" stroke-width="9" stroke-linecap="round"/>':line([s,t,a,b],9);
- if(["raise","pull","slide"].includes(code)){h+=line([s-10,t,s+10,t],7)+line([s+10,t,q,r,y,z],4,blue);s-=10}
+ if(["raise","pull","slide","jack","hammer"].includes(code)){h+=line([s-10,t,s+10,t],7)+line([s+10,t,q,r,y,z],4,blue);s-=10}
  h+=line([s,t,e,j,u,v],4.6,blue);
  if(code==="pull")h+=line([u,v,y,z],2.4,teal);
  if(kind!=="air"&&(kind==="split"||["row","bench","raise","squat","hinge"].includes(code)))h+=dot(u,v,5,teal)+dot(u,v,1.8,"white");
- if(code==="raise")h+=dot(y,z,5,teal)+dot(y,z,1.8,"white");
+ if(code==="hammer")h+=dot(u,v,5,teal)+dot(u,v,1.8,"white");if(code==="raise"||code==="hammer")h+=dot(y,z,5,teal)+dot(y,z,1.8,"white");
  if(code==="roll")h+=dot(u,v,7,teal)+dot(u,v,2,"white");
  return '<g transform="translate('+(i*136+4)+' 0)">'+h+'</g>'
  }
@@ -550,13 +582,15 @@ function withLevels(b){
  for(const t of templates)if(!b.items.some(a=>a.id===t.id)){
  const item=clone(t);for(const d of item.days)if(b.items.some(a=>a.days.some(z=>z.id===d.id)))d.id=makeId();b.items.push(item)
  }
- return validBook(b)
+ return validBook(addSpecial(b))
 }
 const templateOf=id=>defs.find(t=>t.id===id);
 function matchDay(d){
  return templates.find(t=>t.days.some(day=>!!d.light===!!day.light&&d.exercises.length===day.exercises.length&&d.exercises.every((x,j)=>!x.archived&&["code","s","r","p","side"].every(k=>day.exercises[j][k]===x[k]))))
 }
 function timeOf(d){
+ if(d.format==="hiit")return Math.ceil(intervalsFor(d.exercises.filter(x=>!x.archived)).reduce((a,p)=>a+p.s,0)/60);
+ if(d.format==="hit"&&d.exercises.filter(x=>!x.archived).length===6&&d.exercises.every(x=>x.archived||x.s===1&&x.p===90))return 26;
  const t=templateOf(matchDay(d)?.id);return !t?0:d.light?t.l===0?14:18:t.mins
 }
 const firstVisit=!load("fitv7:plans")&&!load(PLAN_KEY)&&!Object.keys(appStore).some(k=>k.startsWith("fitv4:"));
@@ -600,6 +634,175 @@ async function sharePlan(a){
  download(title,text,"application/json")
 }
 
+// Name, movement group, equipment, directions, search terms. One instruction source per movement.
+const moreMoves=[
+["tricepsBand","Trizepsstrecken mit Band","Arme","Theraband","Halte ein Ende vor der Brust fest. Streck mit der anderen Hand das Band nach unten, der Oberarm bleibt am Körper. Gib langsam nach. Wechsle dann die Seite.","Trizeps mit Band",true],
+["pressBand","Brustdrücken mit Band","Brust","Theraband","Lege die Mitte des Bandes flach um den oberen Rücken unterhalb der Achseln. Halte beide Enden sicher und drück die Hände auf Brusthöhe nach vorn. Führe sie langsam zurück.","Band Chest Press"],
+["farm","Farmer’s Walk","Bauch","2 Kurzhanteln","Nimm in jede Hand eine Hantel. Stell dich aufrecht hin und gehe langsam mit kleinen Schritten. Halte den Oberkörper ruhig und setze die Gewichte kontrolliert ab.","Farmers Walk|Farmer Carry|Farmer Walk"],
+["hiphinge","Hüftbeuge ohne Gewicht","Beine","Körpergewicht","Stell dich mit leicht gebeugten Knien hin. Schiebe das Becken nach hinten, bis du Spannung hinten an den Oberschenkeln spürst. Halte den Rücken stabil und strecke die Hüfte wieder.","Hip Hinge"],
+["bird","Diagonalstrecken im Stand","Bauch","Körpergewicht","Stell dich neben eine Wand und stütze dich bei Bedarf ab. Strecke einen Arm nach vorn und das gegenüberliegende Bein nach hinten. Halte das Becken gerade und wechsle die Seite.","Standing Bird Dog",true],
+["ankleup","Zehenheben","Beine","Körpergewicht","Lehne dich mit dem Rücken an eine Wand. Lass die Fersen am Boden und ziehe die Fußspitzen gleichmäßig hoch. Senke sie kontrolliert ab.","Tibialis Raises|Tibialis Raise"],
+["burpeeJump","Burpees","Ausdauer","Körpergewicht","Gehe in die Hocke, setze die Hände auf und steige in den hohen Stütz. Hol die Füße wieder unter den Körper und springe leicht nach oben. Lande weich. Bei Bedarf ohne Sprung aufrichten.","Burpee"],
+["sumodb","Sumo-Kniebeuge","Beine","1 Kurzhantel","Stell die Füße etwas breiter als die Schultern und dreh die Fußspitzen leicht nach außen. Halte die Hantel mit beiden Händen vor dem Körper. Beuge die Knie in Richtung der Zehen und drück dich wieder hoch.","Sumo Squat|Sumo Squats"],
+["hipad","Adduktion in Seitlage","Beine","Körpergewicht","Lege dich auf die Seite und stelle den oberen Fuß vor dem unteren Knie ab. Hebe das untere Bein gestreckt einige Zentimeter an und senke es langsam. Wechsle danach die Seite.","Hüftadduktion",true],
+["sitfloor","Sit-ups","Bauch","Körpergewicht","Lege dich mit aufgestellten Füßen auf den Rücken. Strecke die Arme nach vorn und richte den Oberkörper ohne Schwung auf. Senke dich langsam ab. Wähle bei Bedarf einen kürzeren Weg.","Sit Up|Situp|Sit Ups"],
+["biceps","Bizepscurls","Arme","2 Kurzhanteln","Halte die Oberarme dicht am Rumpf und die Handflächen nach vorn. Beuge die Ellenbogen ohne Schwung und senke die Gewichte langsam.","Bizepscurl|Bizeps Curls|Kurzhantel Curls|Dumbbell Curls|Biceps Curl|Bizeps|Bicep Curl|Bizeps mit Kurzhanteln"],
+["hammer","Hammercurls","Arme","2 Kurzhanteln","Die Handflächen zeigen zueinander. Halte die Oberarme still und führe die Hanteln zu den Schultern. Senke sie kontrolliert.","Hammer Curl|Hammer Curls|Hammercurl"],
+["ohp","Schulterdrücken","Schultern","2 Kurzhanteln","Halte die Hanteln auf Schulterhöhe. Spann den Bauch an, drück die Hanteln über den Kopf und senke sie langsam. Vermeide ein Hohlkreuz.","Kurzhantel Schulterdrücken|Dumbbell Shoulder Press|Shoulder Press|KH Schulterdrücken"],
+["front","Frontheben","Schultern","2 Kurzhanteln","Hebe die Hanteln mit leicht gebeugten Armen vor dem Körper bis auf Schulterhöhe. Senke sie ohne Schwung.","Front Raise|Front Raises"],
+["rearDB","Vorgebeugtes Seitheben","Schultern","2 Kurzhanteln","Schiebe das Becken zurück und neige den stabilen Oberkörper nach vorn. Hebe die leicht gebeugten Arme seitlich und senke sie langsam.","Reverse Fly mit Kurzhanteln|Reverse Fly|Reverse Flys"],
+["face","Face Pulls","Schultern","Kabelzug","Stelle das Seil etwa auf Augenhöhe ein. Zieh die Enden kontrolliert neben die Schläfen, die Ellenbogen zeigen nach außen. Gib langsam nach.","Face Pull|Facepull"],
+["shrug","Schulterheben","Schultern","2 Kurzhanteln","Lass die Arme lang. Zieh die Schultern gerade nach oben und senke sie ohne Kreisen wieder ab.","Shrugs|Dumbbell Shrugs"],
+["kickback","Trizeps-Kickbacks","Arme","1 Kurzhantel","Stütz dich an der Bank ab. Halte den Oberarm am Rumpf. Streck den Ellenbogen nach hinten und beuge ihn dann langsam.","Trizeps Kickback|Triceps Kickback",true],
+["ext","Trizepsstrecken über Kopf","Arme","1 Kurzhantel","Halte eine leichte Hantel sicher mit beiden Händen über dem Kopf. Beuge die Ellenbogen und senke die Hantel hinter den Kopf. Streck die Arme kontrolliert.","Trizepsstrecken|Overhead Extension"],
+["barcurl","Langhantelcurls","Arme","Langhantel","Greif die Stange von unten. Halte die Handgelenke gerade und die Ellenbogen dicht am Körper. Hebe die Stange ohne Schwung und senke sie langsam.","Barbell Curl|Langhantel Curl"],
+["inclineDB","Schrägbankdrücken mit Kurzhanteln","Brust","Bank · 2 Kurzhanteln","Stell die Bank leicht schräg. Drück die Hanteln von der oberen Brust nach oben und senke sie langsam. Die Füße stehen fest am Boden.","Incline Dumbbell Press|Schrägbankdrücken"],
+["floor","Bodendrücken","Brust","2 Kurzhanteln","Lege dich mit aufgestellten Füßen auf den Rücken. Drück die Hanteln über die Brust und senke sie, bis die Oberarme leicht den Boden berühren.","Floor Press|Dumbbell Floor Press"],
+["flyes","Fliegende mit Kurzhanteln","Brust","Bank · 2 Kurzhanteln","Beginne mit leichten Gewichten über der Brust. Öffne die leicht gebeugten Arme seitlich bis zur Rumpfhöhe. Führe sie im gleichen Bogen zusammen.","Fliegende|Dumbbell Fly|Flys"],
+["flat","Langhantel-Bankdrücken","Brust","Langhantel · Bank","Nutze passend eingestellte Sicherheitsablagen oder eine sichernde Person. Füße fest abstellen, Schulterblätter stabil halten. Senke die Stange kontrolliert zur Brust und drück sie wieder hoch.","Bankdrücken|Bench Press|Barbell Bench Press"],
+["pushfloor","Liegestütze","Brust","Körpergewicht","Platziere die Hände etwas breiter als die Schultern. Halte den Körper gerade, senke die Brust und drück dich gleichmäßig zurück. Leichter geht es an der Wand.","Liegestütz|Push Ups|Push Up|Liegestützen"],
+["kneepush","Liegestütz auf den Knien","Brust","Körpergewicht","Stütz dich auf Hände und Knie. Halte Schultern, Becken und Knie in einer Linie. Senke die Brust und drück dich zurück.","Knie Liegestütz|Knee Push Up"],
+["raisedpush","Erhöhte Liegestütze","Brust","Stabile Bank","Stütz die Hände auf eine rutschfeste Bank. Halte den Körper gerade. Beuge die Arme und drück dich wieder von der Bank weg.","Incline Push Up|Liegestütz erhöht"],
+["dip","Dips am Barren","Arme","Barren","Beginne im stabilen Stütz. Senke den Körper nur so weit, wie du die Schultern kontrollierst. Drück dich ohne Schwung hoch. Nutze bei Bedarf eine unterstützte Maschine.","Dips|Trizeps Dips"],
+["pullup","Klimmzüge","Rücken","Klimmzugstange","Greif die stabile Stange von oben. Zieh die Ellenbogen nach unten, bis dein Kinn die Stange erreicht. Senke dich ohne Schwung kontrolliert ab.","Klimmzug|Pull Up|Pull Ups"],
+["chin","Klimmzüge im Untergriff","Rücken","Klimmzugstange","Greife die Stange etwa schulterbreit mit den Handflächen zu dir. Zieh dich ohne Kippen hoch und lass die Arme kontrolliert lang werden.","Chin Ups|Chin Up"],
+["barrow","Langhantelrudern","Rücken","Langhantel","Beuge die Knie leicht und schiebe die Hüfte zurück. Halte den Rücken stabil, ziehe die Stange zum Bauch und senke sie wieder.","Barbell Row|Rudern mit Langhantel|Bent Over Row"],
+["dbrow","Beidarmiges Rudern","Rücken","2 Kurzhanteln","Neige dich aus der Hüfte nach vorn. Zieh beide Hanteln zu den unteren Rippen und senke sie kontrolliert. Der Rücken bleibt stabil.","Kurzhantelrudern|Rudern mit Kurzhanteln"],
+["deadlift","Kreuzheben","Beine","Langhantel","Stell die Füße unter die Stange. Beuge Hüfte und Knie und spanne den Rumpf an. Halte die Stange nah am Körper. Strecke Hüfte und Knie gemeinsam und setze das Gewicht kontrolliert ab.","Deadlift|Konventionelles Kreuzheben"],
+["hip","Hip Thrust","Gesäß","Stabile Bank","Lehne den oberen Rücken an die gesicherte Bank und stelle die Füße fest auf. Hebe das Becken bis zur geraden Linie zwischen Schultern und Knien. Senke es langsam.","Hip Thrusts|Hüftheben an der Bank"],
+["hipbar","Hip Thrust mit Langhantel","Gesäß","Langhantel · Bank","Lehne den oberen Rücken an eine rutschfeste Bank. Sichere die gepolsterte Stange in der Hüftbeuge mit beiden Händen. Hebe die Hüfte bis zur Körperlinie und senke sie kontrolliert.","Barbell Hip Thrust|Hip Thrust Langhantel"],
+["onebridge","Einbeiniges Beckenheben","Gesäß","Körpergewicht","Stell in Rückenlage einen Fuß auf, das andere Bein bleibt angehoben. Hebe das Becken gerade an und senke es langsam. Wechsle dann das Bein.","Single Leg Glute Bridge",true],
+["bulgarian","Bulgarian Split Squat","Beine","Stabile Bank","Lege einen Fuß hinter dir auf eine stabile niedrige Bank. Halte das Gewicht auf dem vorderen Bein. Beuge das vordere Knie und drücke dich über den ganzen Fuß hoch.","Bulgarian Split Squats|Bulgarische Kniebeuge|Bulgarian Squats",true],
+["steps","Step-ups","Beine","Stabile Stufe","Setze einen Fuß ganz auf eine stabile niedrige Stufe. Steig über das vordere Bein auf und senke dich kontrolliert ab. Wechsle die Seite.","Step Up|Aufsteigen",true],
+["sideLunge","Seitlicher Ausfallschritt","Beine","Körpergewicht","Mach einen weiten Schritt zur Seite. Beuge das äußere Knie, schieb die Hüfte zurück und halte den anderen Fuß am Boden. Drück dich zurück zur Mitte.","Side Lunge|Seitliche Ausfallschritte",true],
+["staticsplit","Split Squat","Beine","Körpergewicht","Stelle die Füße in Schrittstellung. Senke das hintere Knie, halte die vordere Ferse unten und drücke dich wieder hoch. Die Füße bleiben stehen.","Ausfallschritt am Platz|Split Squats",true],
+["abduct","Hüftabduktion in Seitlage","Gesäß","Körpergewicht","Lege dich seitlich hin und stabilisiere das Becken. Hebe das gestreckte obere Bein leicht an, ohne dich nach hinten zu drehen. Senke es langsam.","Seitliches Beinheben",true],
+["clams","Muschel","Gesäß","Körpergewicht","Liege seitlich mit angewinkelten Beinen. Halte die Füße zusammen und öffne das obere Knie, ohne das Becken zu drehen. Schließe langsam.","Clamshell|Clamshells",true],
+["bandwalk","Seitwärtsschritte mit Band","Gesäß","Miniband","Lege das Miniband oberhalb der Knie an und gehe leicht in die Knie. Mache kleine Schritte zur Seite und halte die Spannung. Gehe genauso weit zurück.","Band Walks|Lateral Band Walk",true],
+["situp","Crunches","Bauch","Körpergewicht","Stell in Rückenlage die Füße auf. Hebe die Schulterblätter beim Ausatmen leicht an, ohne am Kopf zu ziehen. Senke den Oberkörper wieder ab.","Crunch|Bauchpressen"],
+["reverse","Reverse Crunch","Bauch","Körpergewicht","Hebe in Rückenlage die gebeugten Beine an. Rolle das Becken mit dem Bauch leicht vom Boden ab. Kehre langsam zurück, ohne Schwung zu holen.","Reverse Crunches"],
+["bicycle","Fahrrad-Crunches","Bauch","Körpergewicht","Drehe in Rückenlage eine Schulter zum gegenüberliegenden Knie und strecke das andere Bein aus. Wechsle langsam. Ziehe nicht am Kopf.","Bicycle Crunch|Bicycle Crunches",true],
+["taps","Schultertippen im Stütz","Bauch","Körpergewicht","Setze die Hände unter die Schultern und die Füße etwas breiter. Tippe mit einer Hand auf die gegenüberliegende Schulter. Halte das Becken möglichst ruhig und wechsle.","Shoulder Taps|Plank Shoulder Taps",true],
+["plank","Unterarmstütz","Bauch","Körpergewicht","Setze die Ellenbogen unter die Schultern. Spanne Bauch und Gesäß an und halte den Körper in einer Linie. Atme weiter und beende den Satz, sobald die Hüfte absinkt.","Plank|Planks|Unterarmstütze"],
+["sideplank","Seitstütz","Bauch","Körpergewicht","Stütze dich seitlich auf den Unterarm. Der Ellenbogen liegt unter der Schulter. Hebe die Hüfte an und halte die Körperlinie. Wechsle für die gleiche Zeit die Seite.","Side Plank|Seitlicher Unterarmstütz",true],
+["march","Kniehebelauf am Platz","Ausdauer","Körpergewicht","Hebe abwechselnd die Knie an und bewege die Arme mit. Bleibe aufrecht. Für weniger Belastung gehe zügig auf der Stelle, ohne zu springen.","High Knees|Kniehebelauf|Knieheben"],
+["jack","Step Jacks","Ausdauer","Körpergewicht","Tippe abwechselnd einen Fuß seitlich auf und hebe dabei beide Arme. Schließe die Füße und senke die Arme. Wähle ein zügiges Tempo ohne Sprünge.","Step Jack|Hampelmann ohne Sprung"],
+["skater","Skater-Schritte","Ausdauer","Körpergewicht","Steige mit leicht gebeugten Knien von einer Seite zur anderen. Tippe den freien Fuß hinter dir auf. Halte das Standknie in Richtung der Zehen und verzichte auf Sprünge.","Skater|Skater Steps"],
+["mountain","Mountain Climbers","Ausdauer","Körpergewicht","Stütze die Hände unter den Schultern auf. Ziehe die Knie abwechselnd zur Brust. Halte den Rücken stabil und das Becken ruhig. Beginne mit langsamen Schritten.","Mountain Climber|Bergsteiger"],
+["jumpjack","Hampelmann","Ausdauer","Körpergewicht","Springe leicht in die Grätsche und hebe die Arme. Lande weich mit leicht gebeugten Knien. Kehre in die Ausgangslage zurück. Ohne Sprung geht es mit Step Jacks.","Jumping Jack|Jumping Jacks|Hampelmänner"],
+["burpee","Burpees ohne Sprung","Ausdauer","Körpergewicht","Gehe in die Hocke und setze die Hände auf. Steige mit jedem Fuß einzeln in den hohen Stütz und wieder nach vorn. Richte dich auf. Halte den Rumpf stabil.","Burpee ohne Sprung|Step Back Burpee"],
+["skipping","Seilspringen","Ausdauer","Springseil","Halte die Ellenbogen nah am Rumpf und drehe das Seil aus den Handgelenken. Springe nur knapp über das Seil und lande weich.","Jump Rope|Skipping Rope"],
+["bandcurl","Bizepscurls mit Band","Arme","Theraband","Stelle beide Füße mittig auf das unbeschädigte Band. Halte die Oberarme ruhig und zieh die Enden Richtung Schulter. Gib kontrolliert nach.","Band Curls"],
+["pulse","Wandsitz","Beine","Freie Wand","Lehne dich mit dem Rücken an die Wand und setze die Füße vor. Senke dich nur so weit, wie du die Position kontrollieren kannst. Atme gleichmäßig weiter.","Wall Sit|Wandsitzen"],
+["bear","Bärenstand","Bauch","Körpergewicht","Starte im Vierfüßlerstand. Stelle die Zehen auf und hebe die Knie wenige Zentimeter an. Halte den Rücken ruhig und atme weiter.","Bear Hold|Bear Plank"],
+["outs","Außenrotation mit Band","Schultern","Theraband","Halte die Ellenbogen am Rumpf und beuge sie rechtwinklig. Ziehe das Band mit den Händen nach außen und führe die Hände langsam zurück.","Band External Rotation"]
+];
+const families={Brust:"bench wall push pausepush press incline",Rücken:"row holdrow pull bandrow pulley seated",Beine:"stand air lunge squat slow hinge split leg machine ham quad calf calves",Schultern:"raise land slide rear",Gesäß:"bridge",Bauch:"abs dog bug roll",Arme:"tri curl",Mobilität:"cat rock ankle turn"};
+const synonyms={bench:"Kurzhantel Bankdrücken|Dumbbell Bench Press|KH Bankdrücken",row:"Einarmiges Kurzhantelrudern|One Arm Row",squat:"Goblet Squat",air:"Kniebeuge|Kniebeugen|Squats|Squat|Air Squat",hinge:"RDL|Romanian Deadlift mit Kurzhanteln",bug:"Deadbug",roll:"Ab Wheel|Ab Roller|Bauchroller",bridge:"Glute Bridge|Hüftheben",dog:"Bird Dog",lunge:"Ausfallschritt|Ausfallschritte|Reverse Lunge|Lunges",bandrow:"Band Row|Rudern mit Band",calf:"Wadenheben|Calf Raises",seated:"Kabelrudern|Rudern am Kabelzug",raise:"Lateral Raise",leg:"Leg Press",pulley:"Lat Pulldown|Latzug",press:"Chest Press",tri:"Trizepsdrücken am Kabelzug",wall:"Wandliegestütze"};
+const area={};
+for(const [a,keys] of Object.entries(families))for(const k of keys.split(" "))area[k]=a;
+for(const [key,n,body,gear,help,aka,side=false] of moreMoves){
+ const mode=gear.includes("2 Kurzhanteln")?"pair":gear.includes("1 Kurzhantel")?"single":/Band|band/.test(gear)?"band":/Langhantel|Kabelzug/.test(gear)?"machine":"body";
+ catalog[key]=[n,gear,help,mode,side];area[key]=body;synonyms[key]=aka
+}
+const holds=new Set(["farm","plank","sideplank","pulse","bear","skipping"]);
+function normalize(s){return String(s||"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").normalize("NFD").replace(/[^a-z0-9]/g,"")}
+const dictionary=new Map();
+for(const [code,[n]] of Object.entries(catalog))for(const alias of [n,...(synonyms[code]||"").split("|")])if(alias)dictionary.set(normalize(alias),code);
+const codeOf=s=>dictionary.get(normalize(s));
+const specialPlans=[
+ {id:"hit9",name:"HIT · Kraft zu Hause",days:[
+  ["Ganzkörper A",1,["squat","bench","row","hinge","raise","bug"]],
+  ["Ganzkörper B",4,["lunge","push","bandrow","bridge","hammer","dog"]]
+ ].map(([name,weekday,keys],j)=>({id:"hit9_"+j,name,weekday,format:"hit",exercises:keys.map((code,i)=>{
+ const [lo,hi]=catalog[code][4]?[6,8]:["raise","bridge","hammer","bandrow"].includes(code)?[10,12]:[8,10];
+ const x=variant(code,1,lo,hi,90);
+ if(!i)x.help+="\nHIT · 5 Min. aufwärmen, 4 Min. leichte Probesätze. Pro Übung ein kontrollierter Arbeitssatz mit 1–2 Wiederholungen in Reserve, danach 90 s Pause. 3 Min. locker ausklingen lassen.";
+ return x
+ })}))},
+ {id:"hiit9",name:"HIIT · 22 Minuten",days:[{id:"hiit9_0",name:"Intervalle",weekday:-1,format:"hiit",exercises:["march","air","jack","skater"].map(code=>({...variant(code,3,30,30,30),seconds:true}))}]}
+];
+function addSpecial(b){
+ for(const a of specialPlans)if(!b.items.some(i=>i.id===a.id)){const existing=b.items.find(v=>v.name===a.name&&v.days.length===a.days.length&&v.days.every((d,i)=>d.format===a.days[i].format&&d.exercises.map(x=>x.n).join("|")===a.days[i].exercises.map(x=>x.n).join("|")));
+ if(existing){if(b.active===existing.id)b.active=a.id;existing.id=a.id;continue}
+ const item=clone(a);for(const d of item.days)if(b.items.some(i=>i.days.some(v=>v.id===d.id)))d.id=makeId();b.items.push(item)}
+ return b
+}
+
+const embeddedClips=null;
+const clipPlayers=new Set();
+const gymVideos=new Map([
+ ...Object.entries(studioNames).map(([k,v])=>[v[1],k]),
+ ["Romanian Deadlift","hinge"],["Romanian Deadlift / 45° Back Extension","hinge"],
+ ["Standing Calf Raise","calf"],["Flat Dumbbell/Smith Press","bench"],
+ ["Chest-Supported Row","padRow"],["Cable Lateral Raise","cableRaise"],
+ ["Overhead Cable Triceps Extension","cableExtend"],["Bayesian Cable Curl","bayesian"],
+ ["Neutral-Grip Pulldown / Pull-up","neutral"],["Cable Fly","crossover"],["Hanging Leg Raise","hanging"]
+]);
+function movementFor(x){
+ if(gymVideos.has(x.n)&&(!x.help||x.help===gymHelp[x.n]))return gymVideos.get(x.n);
+ const key=x.code||codeOf(x.n);
+ if(key&&Object.hasOwn(catalog,key)&&(!x.help||x.help===catalog[key][2]||x.help.startsWith(catalog[key][2]+"\n"))&&
+ (catalog[key][0]===x.n||codeOf(x.n)===key))return key;
+
+}
+function attachClip(host,x){
+ const code=movementFor(x);if(!code)return;
+ const box=node("div","motion"),video=node("video"),ctrl=button("",toggleMotion,"motionControl");
+ const aborter=new AbortController();
+ let url=null,attempt=0,disposed=false,visible=false,wanted=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+ video.setAttribute("aria-label","Ausführung von "+x.n);
+ video.setAttribute("playsinline","");video.setAttribute("muted","");video.muted=video.defaultMuted=video.loop=true;
+ video.disablePictureInPicture=true;video.preload="auto";box.dataset.move=code;
+ function update(){
+ const paused=video.paused;
+ ctrl.setAttribute("aria-label",paused?"Animation abspielen":"Animation anhalten");
+ ctrl.innerHTML=paused?'<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2v12l10-6Z"/></svg>':'<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/></svg>'
+ }
+ function syncPlayer(){
+ if(disposed)return;
+ if(!box.isConnected||box.closest("[hidden],dialog:not([open]),details:not([open])")){dispose();return}
+ if(!visible||!wanted||document.hidden||($("modal").open&&!box.closest("dialog"))){if(!video.paused){++attempt;video.pause()}return}
+ if(video.src&&video.paused){
+ const ticket=++attempt;
+ video.play().catch(()=>{if(!disposed&&ticket===attempt){wanted=false;update()}})
+ }
+ }
+ function toggleMotion(){wanted=video.src?video.paused:!wanted;visible=true;syncPlayer()}
+ const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncPlayer()});
+ function dispose(){
+ if(disposed)return;disposed=true;clipPlayers.delete(syncPlayer);io.disconnect();aborter.abort();
+ video.onerror=null;video.onplay=video.onpause=null;video.pause();video.removeAttribute("src");video.load();
+ if(url)URL.revokeObjectURL(url);
+ }
+ function unavailable(){
+ if(disposed)return;dispose();box.className="stillHelp";
+ box.innerHTML=sketch(code)||"";
+ box.append(node("span","caption","Animation nicht verfügbar. Die Anleitung steht unten."))
+ }
+ async function loadClip(){
+ if(disposed||!box.isConnected)return dispose();
+ try{
+ if(!video.canPlayType("video/mp4"))return unavailable();
+ const src="clips/"+code+".mp4";
+ if(embeddedClips)video.src="data:video/mp4;base64,"+embeddedClips[code];
+ else if(location.protocol==="file:")video.src=src;
+ else{
+ const response=await fetch(src,{signal:aborter.signal});if(!response.ok)throw Error();
+ const blob=await response.blob();if(disposed)return;
+ url=URL.createObjectURL(blob.slice(0,blob.size,"video/mp4"));video.src=url
+ }
+ syncPlayer()
+ }catch{unavailable()}
+ }
+ video.onerror=unavailable;video.onplay=video.onpause=update;update();
+ box.append(video,ctrl);host.append(box);clipPlayers.add(syncPlayer);io.observe(box);
+ queueMicrotask(loadClip)
+}
+function syncClips(){for(const syncPlayer of clipPlayers)syncPlayer()}
+document.addEventListener("visibilitychange",syncClips);
+new MutationObserver(syncClips).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","open"]});
+
 
 const icons={swap:"M4 7h15l-4-4M20 17H5l4 4",
  training:"M6 4v16M3 8v8M18 4v16M21 8v8M6 12h12M1 12h2M21 12h2",
@@ -627,6 +830,9 @@ function validDays(ds){
  if(["constructor","prototype","__proto__"].includes(d.id))throw Error("Ungültige Kennung.");
  for(const x of d.exercises){
  if(["gear","help","code","mode"].some(k=>x[k]!=null&&(typeof x[k]!=="string"||x[k].length>1200)))throw Error("Ungültige Übungshilfe.");
+ if(x.seconds!==undefined&&typeof x.seconds!=="boolean")throw Error("Ungültige Zeiteinheit");
+ if(d.format==="hiit"){x.seconds=true;x.r=x.r.split("–")[0]+"–"+x.r.split("–")[0]}
+ if(!x.code&&codeOf(x.n)&&catalog[codeOf(x.n)][0]===x.n&&(!x.help||x.help===catalog[codeOf(x.n)][2])){x.code=codeOf(x.n);x.mode??=catalog[x.code][3];x.gear??=catalog[x.code][1];x.side??=!!catalog[x.code][4];if(holds.has(x.code))x.seconds=true}
  if(x.code&&(!Object.hasOwn(catalog,x.code)||catalog[x.code][0]!==x.n))delete x.code;
  }}
  return ds
@@ -676,7 +882,7 @@ function chooseDay(d,i){
  $("prep").open=false;page("training");if(i!=null)reveal()
 }
 function page(name){
- view=name;for(const b of document.querySelectorAll("nav button")){
+ if(name!=="training")info=-1;view=name;for(const b of document.querySelectorAll("nav button")){
  const sel=b.dataset.page===name;b.classList.toggle("selected",sel);b.setAttribute("aria-pressed",sel);$(b.dataset.page).hidden=!sel
  }
  if(name==="training")render();if(name==="plans")renderPlans();if(name==="more")$("where").textContent=nameNow();
@@ -693,7 +899,7 @@ $("modal").oncancel=e=>{e.preventDefault();closeModal()};
 $("modal").onclick=e=>{if(e.target===$("modal")&&e.clientY<$("modal").getBoundingClientRect().top)closeModal()};
 function render(){
  $("today").textContent=new Intl.DateTimeFormat("de-DE",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
- $("choose").replaceChildren(icon(templateOf(active.id)?.place===0?"house":"plans",17),node("span","",templateOf(active.id)?LEVELS[templateOf(active.id).l]:active.name),icon("down",15));
+ $("choose").replaceChildren(icon(templateOf(active.id)?.place===0?"house":"plans",17),node("span","",templateOf(active.id)?LEVELS[templateOf(active.id).l]:active.id==="hit9"?"HIT · Kraft":active.id==="hiit9"?"HIIT":active.name),icon("down",15));
  const days=$("days");days.replaceChildren();
  const auto=dayOrder.length<=7&&new Set(dayOrder.map(d=>dayInfo(d).weekday)).size===dayOrder.length&&dayOrder.every(d=>dayInfo(d).weekday>=0);
  dayOrder.forEach((id,i)=>{
@@ -711,7 +917,7 @@ function render(){
  $("prep").hidden=!std;
  $("prep").querySelector("summary").replaceChildren(icon("prep",18),document.createTextNode(d.light?"5 Min. aufwärmen · lockerer Tag":"5 Min. aufwärmen & Zeitplan"));
  $("prepText").textContent=(d.light?"Gehe 5 Minuten locker auf der Stelle. Für die Übungen mit Pausen bleiben "+(std-6)+" Minuten und zum Ausklang eine Minute. Bewege dich ohne Druck. Du kannst heute auch ganz pausieren.":"Wärme dich 5 Minuten mit zügigem Gehen auf. Plane "+(std-8)+" Minuten für alle Übungen inklusive Pausen und Wechseln ein. Zum Ausklang bleiben 3 Minuten. Wähle das Gewicht so, dass noch zwei saubere Wiederholungen möglich wären. Falls du mehr Pause brauchst, lass den letzten Satz aus. Nach 30 Minuten ist Schluss.")+(xs.some(x=>x.mode==="band")?" Prüfe die Bänder vorab auf Risse und sicheren Halt.":"")+(xs.some(x=>x.code==="land")?" Für das Landmine-Drücken brauchst du eine geeignete Halterung. Öffne vorab die Übungshilfe.":"");
- renderCards()
+ specialUI(d,xs);renderCards()
 }
 function renderCards(){
  const st=getStats();$("fill").style.width=100*st.done/st.total+"%";$("progress").textContent=st.done+" von "+st.total+(st.total===1?" Satz":" Sätzen");
@@ -731,7 +937,7 @@ function renderCards(){
  const arrow=icon(open?"up":"down",17);arrow.classList.add("arrow");head.append(arrow);head.onclick=e=>{if(!e.target.closest("button"))pick.click()};
  card.append(head);
  if(info===i){
- const help=node("div","help");help.append(node("b","",x.gear||"Ausführung"));if(x.code)help.insertAdjacentHTML("beforeend",sketch(x.code));
+ const help=node("div","help");help.append(node("b","",x.gear||"Ausführung"));attachClip(help,x);
  help.append(node("p","",hintFor(x)));card.append(help)
  }
  if(open)card.append(workPanel(x));root.append(card)
@@ -747,7 +953,7 @@ function valueBox(f,title,delta,lock){
  input.value=valueForCurrentSet(f);input.placeholder=f==="rir"?"–":"0";
  const adaptive=adapt(exIndex);
  if(adaptive&&!lock&&appStore.getItem(key(exIndex,setIndex,f))===null&&input.value===""&&adaptive[f]!=null)input.value=fmtNum(adaptive[f]);
- if(f==="reps"&&input.value===""&&ex().code&&!lock&&appStore.getItem(key(exIndex,setIndex,f))===null)input.value=parseRange(ex().r)[0];
+ if(f==="reps"&&input.value===""&&(ex().code||ex().seconds)&&!lock&&appStore.getItem(key(exIndex,setIndex,f))===null)input.value=parseRange(ex().r)[0];
  input.onfocus=()=>input.select();input.oninput=()=>persistField(f);input.onkeydown=e=>{if(e.key==="Enter")input.blur()};
  for(const sign of [-1,1]){
  const b=button(sign>0?"+":"−",()=>{stepField(f,delta*sign);if(f==="kg"&&["single","pair"].includes(ex().mode)&&ex().code!=="land"&&number(input.value)>25&&sign>0){input.value="25";persistField(f)}},"",title+(sign>0?" erhöhen":" reduzieren"));
@@ -764,7 +970,7 @@ function workPanel(x){
  requestAnimationFrame(()=>{let b=chips.querySelector(".on");if(b)chips.scrollLeft=b.offsetLeft-chips.offsetLeft-chips.clientWidth/2});
  bar.append(node("span","","Satz "+setIndex+" von "+x.s),chips);w.append(bar);
  const values=node("div","values"),kg=valueBox("kg",x.mode==="pair"?"kg je Hantel":x.code==="land"?"Zusatzgewicht (kg)":"Gewicht (kg)",x.mode==="pair"||x.mode==="single"?1:2.5,lock);
- kg.hidden=!weighted(x);values.append(kg,valueBox("reps",x.side?"Wdh. je Seite":"Wiederholungen",1,lock));w.append(values);
+ kg.hidden=!weighted(x);values.append(kg,valueBox("reps",x.seconds?(x.side?"Sekunden je Seite":"Sekunden"):x.side?"Wdh. je Seite":"Wiederholungen",1,lock));w.append(values);
  const adaptNow=adapt(exIndex);
  if(adaptNow&&!lock&&setIndex===1)w.append(node("p","adaptive",adaptNow.text));
  const extras=node("div","extras");
@@ -773,7 +979,7 @@ function workPanel(x){
  extra.append(sum,note,valueBox("rir","Wdh. in Reserve (0–5)",.5,lock));
  const prev=previousSession(exIndex);
  if(prev){
- const p=node("div","past","Zuletzt am "+dateText(prev.date)+" · "+setText(prev.sets));
+ const p=node("div","past","Zuletzt am "+dateText(prev.date)+" · "+setText(prev.sets,x));
  extra.append(p);sum.lastChild.textContent="Notiz, RIR & Verlauf"
  }
  const end=button(lock?"Satz bearbeiten":"Satz fertig",finish,lock?"soft":"main");end.id="doneBtn";end.prepend(icon(lock?"pen":"check",20));const toggle=button("Tauschen",swapMenu,"change");toggle.prepend(icon("swap",16));extras.append(extra,toggle);w.append(extras,end);return w
@@ -790,15 +996,21 @@ function finish(){
  const [kg,reps,rir]=["kg","reps","rir"].map(k=>$(k).value.trim());
  if(kg&&(!/^\d+(?:[.,]\d+)?$/.test(kg)||number(kg)>9999)){alert("Gib ein gültiges Gewicht ein.");return}
  if(ex().code&&["single","pair"].includes(ex().mode)&&ex().code!=="land"&&number(kg)>25){alert("Bei diesem Plan sind bis zu 25 kg je Kurzhantel vorgesehen.");return}
- if(!/^\d+$/.test(reps)||number(reps)<1||number(reps)>999){alert("Gib die geschafften Wiederholungen ein.");return}
+ if(!/^\d+$/.test(reps)||number(reps)<1||number(reps)>999){alert(ex().seconds?"Gib die erreichten Sekunden ein.":"Gib die geschafften Wiederholungen ein.");return}
  if(rir&&(!/^\d+(?:[.,]\d+)?$/.test(rir)||number(rir)>5)){alert("Die Wiederholungen in Reserve müssen zwischen 0 und 5 liegen.");return}
  lastClick=Date.now();persistSet();if(!load(metaKey("startedAt")))save(metaKey("startedAt"),lastClick);
- save(key(exIndex,setIndex,"name"),ex().n);
+ save(key(exIndex,setIndex,"name"),ex().n);save(key(exIndex,setIndex,"unit"),ex().seconds?"s":"wdh");
  const pr=detectPR(exIndex,setIndex);
  if(pr)save(key(exIndex,setIndex,"pr"),"1");save(key(exIndex,setIndex,"done"),"1");
  undo={i:exIndex,s:setIndex,until:Date.now()+8500};$("saved").textContent=pr?"Neuer Rekord":"Satz "+setIndex+" gespeichert";haptic();
  const pause=ex().p;info=-1;
- if(!nextSet(exIndex)){
+ if(dayInfo(currentDay).format==="hiit"){
+ const start=exIndex;
+ for(let offset=1;offset<=workouts[currentDay].length;offset++){
+ const idx=(start+offset)%workouts[currentDay].length;
+ if(nextSet(idx)){exIndex=idx;break}
+ }
+ }else if(!nextSet(exIndex)){
  const next=workouts[currentDay].findIndex((_,i)=>i>exIndex&&nextSet(i));
  if(next===-1)resume();else{exIndex=next;setIndex=1;info=-1}
  }
@@ -839,8 +1051,8 @@ function overview(){
  workouts[id].forEach((x,i)=>{
  const block=node("div","history");
  block.append(button(x.n,()=>{closeModal();chooseDay(id,i)}),node("p","caption",x.s+" × "+target(x)+" · "+x.p+" s Pause"));
- const sets=sessionSets(ymd(),id,i);if(sets.length)block.append(node("p","muted","Heute · "+setText(sets)));
- const past=exerciseHistory(id,i,5);if(past.length){const history=node("details");history.append(node("summary","","Letzte Einheiten"));for(const s of past)history.append(node("p","muted",dateText(s.date)+" · "+setText(s.sets)));block.append(history)}
+ const sets=sessionSets(ymd(),id,i);if(sets.length)block.append(node("p","muted","Heute · "+setText(sets,x)));
+ const past=exerciseHistory(id,i,5);if(past.length){const history=node("details");history.append(node("summary","","Letzte Einheiten"));for(const s of past)history.append(node("p","muted",dateText(s.date)+" · "+setText(s.sets,x)));block.append(history)}
  group.append(block)
  });
  group.append(button("Training öffnen",()=>{closeModal();chooseDay(id)},"wide"));root.append(group)
@@ -864,7 +1076,20 @@ window.addEventListener("storage",e=>{if(e.key===null||e.key.startsWith("fitv4:"
 function renderPlans(){
  const root=$("planList");root.replaceChildren(levelSelector());
  $("planSubtitle").textContent=starting?"Wo trainierst du? Wähle danach deine Stufe.":"Wähle deine Stufe oder öffne einen eigenen Plan.";
- const other=book.items.filter(a=>!templateOf(a.id));
+ const special=node("div","shortPlans");
+ for(const id of ["hit9","hiit9"]){
+ const a=book.items.find(p=>p.id===id);if(!a)continue;
+ const card=node("section","card shortPlan"+(a.id===active.id&&!starting?" open":""));
+ const pick=button("",()=>activate(a.id),"pick"),txt=node("span","titleLine");
+ const t=timeOf(a.days.filter(d=>!d.archived)[0]);
+ txt.append(node("b","",a.name),node("span","caption",(id==="hit9"?"Kraft · 2 Trainingstage":"Intervalle · mit Timer")+(t?" · "+t+" Min.":"")));
+ pick.append(icon(id==="hit9"?"training":"clock",21),txt,icon(a.id===active.id&&!starting?"check":"right",17));
+ const more=node("details","levelDetails");more.append(node("summary","","Details & Übungen"));
+ for(const d of a.days.filter(d=>!d.archived)){const line=node("div","miniDay");line.append(node("b","",weekday(d)+" · "+d.name),node("p","caption",d.exercises.filter(x=>!x.archived).map(x=>x.n).join(" · ")));more.append(line)}
+ more.append(planActions(a));card.append(pick,more);special.append(card)
+ }
+ root.append(node("h3","subTitle","Intensivtraining"),special);
+ const other=book.items.filter(a=>!templateOf(a.id)&&!["hit9","hiit9"].includes(a.id));
  if(other.length)root.append(node("h3","subTitle","Weitere Pläne"));
  for(const a of other){
  const card=node("div","card"+(a.id===active.id&&!starting?" open":""));
@@ -918,10 +1143,33 @@ function editor(a,fresh=false){
  const box=panel(x,(x.archived?"Archiviert · ":"")+(x.n||"Übung "+(j+1)));day.append(box);
  if(!x.archived){
  const grid=node("div","grid three"),lower=node("div","grid"),target=x.r.split("–");
- const help=form("Anleitung (optional)",hintFor(x),v=>x.help=v,{text:true,max:1200});
- box.append(form("Übungsname",x.n,v=>{if(x.n!==v){if(x.code){delete x.code;delete x.help;delete x.gear;delete x.mode}x.n=v;help.lastChild.value=hintFor(x);box.firstChild.textContent=x.n||"Übung "+(j+1)}},{hint:"z. B. Rudern"}));
- grid.append(form("Sätze",x.s,v=>x.s=v?Number(v):null,{num:[1,30]}),form("Wdh. min.",target[0],v=>x.r=v+"–"+x.r.split("–")[1],{num:[1,99]}),form("Wdh. max.",target[1],v=>x.r=x.r.split("–")[0]+"–"+v,{num:[1,99]}));
+ const help=form("Anleitung im i-Button",hintFor(x),v=>x.help=v,{text:true,max:1200,hint:"Eigene Anleitung oder Übung aus der Liste wählen"});
+ const nameField=form("Übungsname",x.n,v=>{
+ if(x.n===v)return;
+ const code=codeOf(v);const timed=d.format==="hiit";
+ if(!x.renamed){x.id=makeId();x.renamed=true}
+ if(x.seconds&&!timed&&!holds.has(code)){x.r="8–12";grid.querySelectorAll("input")[1].value=8;grid.querySelectorAll("input")[2].value=12;x.seconds=false}
+ x.n=v;delete x.code;delete x.help;delete x.gear;delete x.mode;x.side=false;
+ if(code){
+ const [n,gear,h,mode,side]=catalog[code];x.gear=gear;x.help=h;x.mode=mode;x.side=!!side;
+ if(n===v)x.code=code;
+ if(holds.has(code)&&!x.seconds){x.r="20–30";grid.querySelectorAll("input")[1].value=20;grid.querySelectorAll("input")[2].value=30}
+ x.seconds=timed||holds.has(code)
+ }
+ help.lastChild.value=hintFor(x);box.firstChild.textContent=x.n||"Übung "+(j+1);
+ lower.querySelector("select").value=x.side?"1":"0";
+ if(unit){unit.lastChild.value=x.seconds?"s":"w";grid.children[1].firstChild.textContent=x.seconds?"Sek. min.":"Wdh. min.";grid.children[2].firstChild.textContent=x.seconds?"Sek. max.":"Wdh. max."}
+ },{hint:"z. B. Bizepscurls"});
+ nameField.lastChild.onblur=()=>{const c=codeOf(x.n);if(c){x.n=catalog[c][0];x.code=c;nameField.lastChild.value=x.n;box.firstChild.textContent=x.n}};
+ const unit=d.format==="hiit"?null:form("Einheit",x.seconds?"s":"w",v=>{x.seconds=v==="s";redraw()},{list:[["w","Wiederholungen"],["s","Sekunden"]]});
+ box.append(nameField);attachLibrary(box,x,d,()=>{opened.add(d);opened.add(x);redraw(()=>days.children[i].querySelectorAll(".editor")[j])});
+ if(unit)box.append(unit);
+ grid.append(form("Sätze",x.s,v=>x.s=v?Number(v):null,{num:[1,30]}),form(x.seconds?"Sek. min.":"Wdh. min.",target[0],v=>x.r=v+"–"+x.r.split("–")[1],{num:[1,99]}),form(x.seconds?"Sek. max.":"Wdh. max.",target[1],v=>x.r=x.r.split("–")[0]+"–"+v,{num:[1,99]}));
  lower.append(form("Pause (Sek.)",x.p,v=>x.p=v?Number(v):null,{num:[0,1200]}),form("Zählweise",x.side?1:0,v=>x.side=v==="1",{list:[[0,"Gesamt"],[1,"Je Seite"]]}));
+ if(d.format==="hiit"){
+ grid.children[1].firstChild.textContent="Sekunden";grid.children[2].hidden=true;grid.className="grid";
+ const secs=grid.children[1].lastChild;secs.oninput=()=>{dirty=true;x.r=secs.value+"–"+secs.value};lower.children[1].hidden=true
+ }
  box.append(grid,lower,help)
  }
  box.append(toolsFor(d.exercises,j))
@@ -938,7 +1186,8 @@ function editor(a,fresh=false){
  for(const [i,d] of next.days.entries()){
  d.name=d.name.trim();if(d.archived&&!d.name)d.name='Tag '+(i+1);if(!d.name)throw Error("Gib Tag "+(i+1)+" einen Namen.");
  for(const [j,x] of d.exercises.entries()){
- x.n=x.n.trim();if((x.archived||d.archived)&&!x.n)x.n='Übung '+(j+1);if(!x.n)throw Error("Übung "+(j+1)+" in „"+d.name+"“ braucht einen Namen.");
+ delete x.renamed;x.n=x.n.trim();
+ if(x.n&&!x.archived&&!d.archived&&!hintFor(x)&&!a.days.some(day=>day.exercises.some(old=>old.id===x.id&&old.n===x.n)))throw Error("Bitte ergänze für „"+x.n+"“ eine Anleitung oder wähle eine Übung aus der Liste.");if((x.archived||d.archived)&&!x.n)x.n='Übung '+(j+1);if(!x.n)throw Error("Übung "+(j+1)+" in „"+d.name+"“ braucht einen Namen.");
  if(!Number.isInteger(x.s)||x.s<1||x.s>30||!Number.isInteger(x.p)||x.p<0||x.p>1200||!/^\d{1,2}–\d{1,2}$/.test(x.r)||+x.r.split("–")[0]<1||+x.r.split("–")[0]>+x.r.split("–")[1])throw Error(d.name+" · "+x.n+" prüfen. Erlaubt sind 1–30 Sätze, 1–99 Wdh. und 0–1200 Sekunden Pause.")
  }}
  const newer=validBook({active:next.id,items:fresh?[...book.items,next]:book.items.map(t=>t.id===next.id?next:t)});
@@ -959,7 +1208,7 @@ $("auto").onclick=()=>{save(autoKey,load(autoKey)==="off"?"on":"off");updateAuto
 updateAuto();
 function adapt(i){
  const x=workouts[currentDay][i];
- if(load(autoKey)==="off"||dayInfo(currentDay).light)return null;
+ if(x.seconds||load(autoKey)==="off"||dayInfo(currentDay).light)return null;
  const [lo,hi]=parseRange(x.r),sessions=exerciseHistory(currentDay,i,2);
  const prev=sessions[0];if(!prev||prev.sets.some(s=>{const n=load(histKey(prev.date,currentDay,i,s.s,"name"));return n&&n!==x.n})||prev.sets.length!==x.s||prev.sets.some(s=>s.reps<=0||s.s>x.s))return null;
  const kg=prev.sets[0].kg;
@@ -980,7 +1229,9 @@ function adapt(i){
 const swapKey=(day,id)=>"fitv4:"+ymd()+":"+day+":swap:"+id;
 function todayExercise(day,x){
  try{
- const y=JSON.parse(load(swapKey(day,x.id)));if(!y||!validId(y.id)||!Object.hasOwn(catalog,y.code))return x;
+ const y=JSON.parse(load(swapKey(day,x.id)));
+ if(y?.entry){validDays([{id:day,name:"Tag",weekday:-1,exercises:[y.entry]}]);return y.entry}
+ if(!y||!validId(y.id)||!Object.hasOwn(catalog,y.code))return x;
  const w=variant(y.code,y.s,y.lo,y.hi,y.p,y.id);
  validDays([{id:day,name:"Tag",weekday:-1,exercises:[w]}]);return w
  }catch{return x}
@@ -992,47 +1243,13 @@ const groups=[
  ["bridge","hinge","ham"],["calf","calves"],["bug","dog","roll","abs"],
  ["ankle","turn","rock","slide","cat"],["raise","pull","rear","slide"],["curl","tri","bandrow","wall"]
 ];
-function swapMenu(){
- const i=exIndex,x=ex(),original=dayInfo(currentDay).exercises.filter(e=>!e.archived)[i];
- const root=node("div");
- if(sessionSets(ymd(),currentDay,i).length){
- root.append(node("p","muted","Für diese Übung sind schon Sätze gespeichert. Du kannst jede noch nicht begonnene Übung tauschen. So bleibt deine Leistung der richtigen Übung zugeordnet."));
- showModal("Übung tauschen",root);return
- }
- root.append(node("h3","",x.n),node("p","muted","Der Tausch gilt nur für heute. Dein Wochenplan bleibt gleich."));
- const used=new Set(workouts[currentDay].map(e=>e.n)),t=templateOf(active.id);
- const options=groups.find(g=>g.includes(x.code))||[];
- const put=(code,restore=false)=>{
- const k=swapKey(currentDay,original.id);
- if(restore)appStore.removeItem(k);
- else{
- const z=prescribed(code,t?.l??1,dayInfo(currentDay).light,i);
- const [lo,hi]=parseRange(z.r);
- save(k,JSON.stringify({code,lo,hi,id:"swap_"+original.id.slice(0,40)+"_"+code,s:Math.min(x.s,z.s),p:Math.max(x.p,z.p)}))
- }
- workouts[currentDay][i]=todayExercise(currentDay,original);info=-1;setIndex=1;closeModal();render();reveal()
- };
- if(x.id!==original.id)root.append(button("Zurück zu „"+original.n+"“",()=>put(null,true),"wide"));
- function option(code){
- const el=button("",()=>put(code),"swapChoice"),txt=node("span","titleLine");
- const [n,gear]=catalog[code];txt.append(node("b","",n),node("span","caption",gear));el.append(txt,icon("right",17));return el
- }
- const more=node("details","card group");more.append(node("summary","","Alle weiteren Übungen"));
- const top=node("div","card group");
- for(const code of Object.keys(catalog)){
- if(used.has(catalog[code][0])||catalog[code][0]===original.n)continue;
- const suggest=options.includes(code)&&(!t||t.place||!studioNames[code])&&(t?.l!==0||!["land","roll","split","holdrow","slow","pausepush"].includes(code));
- (suggest?top:more).append(option(code))
- }
- if(top.childElementCount)root.append(top);root.append(more);showModal("Übung tauschen",root)
-}
 function performance(){
  const names=new Map(),series=new Map();
  for(const a of book.items)for(const d of a.days)for(const x of d.exercises)names.set(d.id+":"+x.id,x.n);
  for(const k of Object.keys(appStore)){
  if(!k.startsWith("fitv4:")||!k.endsWith(":done")||load(k)!=="1")continue;
  const parts=k.split(":");if(parts.length!==6||!/^\d{4}-\d\d-\d\d$/.test(parts[1]))continue;
- const date=parts[1],prefix=k.slice(0,-4),name=load(prefix+"name")||names.get(parts[2]+":"+parts[3]);
+ const date=parts[1],prefix=k.slice(0,-4);if(load(prefix+"unit")==="s")continue;const name=load(prefix+"name")||names.get(parts[2]+":"+parts[3]);
  if(!name||!Number.isFinite(Date.parse(date)))continue;
  if(!series.has(name))series.set(name,new Map());
  const map=series.get(name);
@@ -1043,7 +1260,7 @@ function performance(){
  }
  const wrap=node("div");
  if(!series.size){
- wrap.append(node("h3","","Dein erster Datenpunkt"),node("p","muted","Speichere einen Satz. Hier siehst du dann pro Trainingstag dein höchstes Gewicht und deine meisten Wiederholungen in einem Satz."),button("Zum Training",()=>{closeModal();page("training")},"main"));showModal("Kraftentwicklung",wrap);return
+ wrap.append(node("h3","","Dein erster Datenpunkt"),node("p","muted","Speichere einen Satz mit Wiederholungen. Hier siehst du dann pro Trainingstag dein höchstes Gewicht und deine meisten Wiederholungen in einem Satz."),button("Zum Training",()=>{closeModal();page("training")},"main"));showModal("Kraftentwicklung",wrap);return
  }
  const sel=node("select");sel.setAttribute("aria-label","Übung im Diagramm");
  for(const name of [...series.keys()].sort((a,b)=>a.localeCompare(b,"de"))){const o=node("option","",name);o.value=name;sel.append(o)}
@@ -1215,6 +1432,219 @@ function initSync(){
  window.addEventListener("online",()=>exchange());document.addEventListener("visibilitychange",()=>{if(!document.hidden)exchange()});if(pair())exchange()
 }
 
+function fromCatalog(code,original,interval=false){
+ const v=variant(code,original.s,...parseRange(original.r),original.p,makeId());
+ if(interval||holds.has(code)){v.seconds=true;v.r=interval?original.r:"20–30"}
+ else if(original.seconds)v.r="8–12";
+ return v
+}
+function customList(){
+ const list=new Map();
+ function add(x){if(x&&!x.code&&x.n&&!Object.hasOwn(gymHelp,x.n)&&hintFor(x)&&!x.archived&&!codeOf(x.n))list.set(normalize(x.n),x)}
+ for(const a of book.items)for(const d of a.days)for(const x of d.exercises)add(x);
+ for(const k of Object.keys(appStore))if(k.includes(":swap:")&&k.startsWith("fitv4:"))try{add(JSON.parse(load(k))?.entry)}catch{}
+ return [...list.values()]
+}
+function makeList(source,pick,{omit=[],inline=false,interval=false}={}){
+ const root=node("div","picker"),search=node("input"),filter=node("select"),results=node("div","matches");
+ search.type="search";search.placeholder="Übung suchen";search.setAttribute("aria-label","Übung suchen");search.autocomplete="off";
+ filter.setAttribute("aria-label","Equipment filtern");
+ for(const [key,name] of [["","Alle Geräte"],["body","Ohne Geräte"],["hantel","Kurzhanteln"],["band","Bänder"],["lang","Langhantel"],["gym","Studio & Kabel"],["own","Eigene Übungen"]]){
+ const option=node("option","",name);option.value=key;filter.append(option)
+ }
+ const set=node("div","searchControls");set.append(search,filter);root.append(set,results);
+ const all=Object.entries(catalog).map(([code,[n,gear,help,mode,side]])=>({code,n,gear,help,mode,side})).concat(customList());
+ const base=source.code||codeOf(source.n);const similar=groups.find(g=>g.includes(base))||[];
+ function drawList(){
+ const q=normalize(search.value),blocked=new Set(omit.map(normalize));
+ const options=all.filter(x=>{
+ if(blocked.has(normalize(x.n)))return false;
+ const g=x.gear||"";
+ if(interval&&(x.side||x.mode!=="body"||x.gear!=="Körpergewicht")&&x.code)return false;
+ const yes={"":true,body:g==="Körpergewicht"||g==="Freie Wand",hantel:g.includes("Kurzhantel"),band:x.mode==="band",lang:g.includes("Langhantel"),gym:g.includes("Studio")||g.includes("Kabelzug"),own:!x.code}[filter.value];
+ return yes&&(!q||[x.n,area[x.code],g,...(synonyms[x.code]||"").split("|")].some(n=>normalize(n).includes(q)))
+ });
+ const score=x=>q&&codeOf(search.value)===x.code&&x.code?10:!q&&interval&&area[x.code]==="Ausdauer"?9:similar.includes(x.code)?7:base&&area[base]===area[x.code]?5:!x.code?3:0;
+ options.sort((a,b)=>score(b)-score(a)||a.n.localeCompare(b.n,"de"));results.replaceChildren();
+ const count=node("p","caption",options.length===0?"Kein Treffer. Du kannst eine eigene Übung anlegen.":!q&&base?"Ähnliche Übungen zuerst · "+options.length+" verfügbar":options.length+" Treffer");
+ results.append(count);
+ for(const x of options){
+ const row=node("div","optionRow"),text=node("span","titleLine");
+ const btn=button("",()=>pick(x),"swapChoice");text.append(node("b","",x.n),node("span","caption",[x.code?area[x.code]:"Eigene Übung",x.gear].filter(Boolean).join(" · ")));btn.append(text,icon("right",17));
+ const help=node("div","smallHelp");help.hidden=true;
+ const more=button("",()=>{const open=help.hidden;
+ for(const el of results.querySelectorAll(".smallHelp:not([hidden])")){el.hidden=true;el.replaceChildren();el.previousElementSibling.querySelector(".info").setAttribute("aria-expanded","false")}
+ if(open){help.hidden=false;attachClip(help,x);help.append(node("p","",hintFor(x)));requestAnimationFrame(()=>help.scrollIntoView({block:"nearest"}))}
+ more.setAttribute("aria-expanded",open)},"info","Vorschau "+x.n);more.setAttribute("aria-expanded","false");more.append(icon("info",18));
+ row.append(btn,more);results.append(row,help)
+ }
+ }
+ search.oninput=filter.onchange=drawList;drawList();return root
+}
+function swapMenu(){
+ const i=exIndex,x=ex(),d=dayInfo(currentDay),original=d.exercises.filter(e=>!e.archived)[i],interval=d.format==="hiit";
+ if(sessionSets(ymd(),currentDay,i).length){
+ showModal("Übung tauschen",node("p","muted","Für diese Übung sind schon Sätze gespeichert. Wähle eine noch nicht begonnene Übung. Für spätere Einheiten kannst du den Plan unter „Pläne“ bearbeiten."));return
+ }
+ const root=node("div"),switcher=node("div","switcher"),caption=node("p","caption"),body=node("div"),err=node("p","red"),used=workouts[currentDay].map(e=>e.n);
+ let permanent=false;
+ for(const [j,label] of ["Nur heute","Im Plan"].entries()){
+ const b=button(label,()=>{permanent=!!j;refreshScope()});switcher.append(b)
+ }
+ function refreshScope(){
+ [...switcher.children].forEach((b,j)=>{b.classList.toggle("picked",!!j===permanent);b.setAttribute("aria-pressed",!!j===permanent)});
+ caption.textContent=permanent?"Ersetzt die Übung an diesem Trainingstag auch in Zukunft.":"Beim nächsten Training gilt wieder dein ursprünglicher Plan."
+ }
+ refreshScope();root.append(node("h3","",x.n),switcher,caption,err,body);
+ const k=swapKey(currentDay,original.id);
+ function commit(choice){
+ dirty=false;
+ if(choice){
+ if(used.map(normalize).includes(normalize(choice.n))){err.textContent="Diese Übung ist schon im Training.";return}
+ let replacement=choice.code?fromCatalog(choice.code,original,interval):{...clone(choice),id:makeId(),s:original.s,p:original.p,r:interval?original.r:choice.seconds?"20–30":original.seconds?"8–12":original.r,seconds:interval||!!choice.seconds};
+ if(choice.help&&choice.custom)replacement.help=choice.help;
+ if(permanent){
+ const next=clone(book),target=next.items.find(a=>a.id===active.id).days.find(day=>day.id===currentDay);
+ target.exercises[target.exercises.findIndex(e=>e.id===original.id)]=replacement;
+ try{validBook(next);save(BOOK,JSON.stringify(next))}catch(e){err.textContent=e.message;return}
+ appStore.removeItem(k);book=next;closeModal();activate(active.id,currentDay);chooseDay(currentDay,i);return
+ }
+ save(k,JSON.stringify({entry:replacement}))
+ }else appStore.removeItem(k);
+ workouts[currentDay][i]=todayExercise(currentDay,original);info=-1;setIndex=1;closeModal();render();reveal()
+ }
+ function own(){
+ const typed=body.querySelector("input[type=search]")?.value||"";
+ const wrap=node("div","newExercise");let n="",gear="",help="",mode="body",base="",side=false;
+ const note=node("p","caption","Bei einem bekannten Namen erscheint die Anleitung automatisch. Sonst wähle eine passende Vorlage oder schreibe deine eigene Anleitung.");
+ const helpField=form("Anleitung für den i-Button","",v=>help=v,{text:true,max:1200});
+ const template=form("Anleitung übernehmen von …","",v=>{base=v;fill(v)},{list:[["","Ohne Vorlage"],...Object.keys(catalog).sort((a,b)=>catalog[a][0].localeCompare(catalog[b][0],"de")).map(c=>[c,catalog[c][0]])]});
+ const gearField=form("Gerät","",v=>gear=v,{hint:"z. B. Kurzhanteln"});
+ const modeField=form("Erfassung","body",v=>mode=v,{list:[["body","Wiederholungen"],["machine","Gewicht und Wiederholungen"],["pair","Gewicht je Hantel"],["time","Sekunden"]]});
+ const sideField=form("Zählweise",0,v=>side=v==="1",{list:[[0,"Gesamt"],[1,"Je Seite"]]});
+ function fill(c){
+ const obj=catalog[c];help=obj?.[2]||"";gear=obj?.[1]||"";mode=holds.has(c)?"time":obj?.[3]==="pair"?"pair":["single","machine"].includes(obj?.[3])?"machine":"body";side=!!obj?.[4];
+ helpField.lastChild.value=help;gearField.lastChild.value=gear;modeField.lastChild.value=mode;sideField.lastChild.value=side?"1":"0"
+ }
+ const nameField=form("Übungsname","",v=>{n=v.trim();const c=codeOf(n);if(c||base){base=c||"";template.lastChild.value=base;fill(base)}},{hint:"z. B. Hammercurls"});
+ if(typed.trim()){nameField.lastChild.value=typed;nameField.lastChild.oninput();dirty=false}
+ wrap.append(button("‹ Zur Auswahl",browse,"link"),nameField,note,template,helpField,gearField);
+ if(!interval)wrap.append(modeField,sideField);
+ const warning=node("p","red");
+ wrap.append(warning,button("Übung einsetzen",()=>{
+ if(!n||!help.trim()){warning.textContent="Ergänze einen Namen und eine Anleitung oder wähle eine Vorlage.";return}
+ if(used.map(normalize).includes(normalize(n))){warning.textContent="Die Übung ist schon im Training.";return}
+ if(codeOf(n)&&catalog[codeOf(n)][2]===help.trim()&&gear===catalog[codeOf(n)][1]&&!!catalog[codeOf(n)][4]===side&&(holds.has(codeOf(n))?"time":catalog[codeOf(n)][3]==="pair"?"pair":["single","machine"].includes(catalog[codeOf(n)][3])?"machine":"body")===mode){commit({code:codeOf(n),n:catalog[codeOf(n)][0]});return}
+ commit({n,gear,help:help.trim(),mode:interval||mode==="time"?"body":mode,side:!interval&&side,seconds:interval||mode==="time",custom:true})
+ },"main"));
+ body.replaceChildren(wrap);$("modal").scrollTop=0
+ }
+ function browse(){
+ dirty=false;body.replaceChildren();
+ if(original.id!==x.id)body.append(button("Zurück zu „"+original.n+"“",()=>commit(null),"wide"));
+ body.append(button("＋ Eigene Übung anlegen",own,"link"),makeList(x,commit,{omit:used,interval}));
+ }
+ browse();showModal("Übung tauschen",root)
+}
+function attachLibrary(box,x,day,rebuild){
+ const details=node("details","chooseExercise");
+ details.append(node("summary","","Aus Übungsliste wählen"));
+ details.ontoggle=()=>{
+ if(!details.open||details.children.length>1)return;
+ details.append(makeList(x,choice=>{
+ const time=day.format==="hiit";
+ const mapped=choice.code?fromCatalog(choice.code,x,time):{...clone(choice),id:makeId(),s:x.s,p:x.p,r:time?x.r:choice.seconds?"20–30":x.seconds?"8–12":x.r,seconds:time||!!choice.seconds};
+ for(const k of Object.keys(x))delete x[k];Object.assign(x,mapped);rebuild()
+ },{inline:true,interval:day.format==="hiit"}))
+ };
+ box.append(details)
+}
+
+function intervalsFor(xs,openOnly=false){
+ const phases=[{title:"Aufwärmen",label:"Gehe locker auf der Stelle und steigere allmählich das Tempo.",s:300}];
+ const rounds=Math.max(...xs.map(x=>x.s));
+ for(let r=1;r<=rounds;r++)for(const [i,x] of xs.entries()){
+ if(x.s<r||openOnly&&done(i,r))continue;
+ phases.push({title:x.n,label:"Runde "+r+" von "+rounds,s:parseRange(x.r)[0],r,i});
+ if(x.p)phases.push({title:"Pause",label:"Gehe langsam und atme ruhig.",s:x.p})
+ }
+ phases.push({title:"Ausklang",label:"Gehe locker weiter. Lass die Atmung zur Ruhe kommen.",s:300});
+ return phases
+}
+function specialUI(d,xs){
+ const holder=$("interval");holder.replaceChildren();
+ if(d.format==="hit"){
+ $("prep").hidden=false;$("prep").querySelector("summary").textContent="HIT · So trainierst du";
+ $("prepText").textContent="Wärme dich 5 Minuten auf. Nutze 4 Minuten für leichte Probesätze. Trainiere anschließend pro Übung einen fordernden Arbeitssatz mit 1–2 sauberen Wiederholungen in Reserve. Für einseitige Übungen zählen beide Seiten zusammen als ein Satz. Pausiere 90 Sekunden und plane 3 Minuten zum Ausklang ein. Lass mindestens einen Ruhetag zwischen den Einheiten.";
+ }
+ if(d.format!=="hiit")return;
+ $("prep").hidden=false;$("prep").querySelector("summary").textContent="HIIT · So laufen die Intervalle";
+ $("prepText").textContent="Nach 5 Minuten Aufwärmen wechseln sich Belastung und Pause ab. Trainiere zügig, solange du die Bewegung kontrollierst. Gehe in den Pausen locker weiter. Nach der letzten Runde folgen 5 Minuten zum Ausklang. Lass die App beim Training geöffnet.";
+ const launch=button("Intervalltimer starten",launchIntervals,"main");launch.id="runIntervals";launch.prepend(icon("clock",20));holder.append(launch)
+}
+function launchIntervals(){
+ const xs=workouts[currentDay],phases=intervalsFor(xs,true),startKey=sessionKey();
+ if(phases.length===2){summary();return}
+ let pos=0,ms=phases[0].s*1000,end=0,loop=null,stopped=false,shown=-1;
+ const root=node("div","runner"),heading=node("h2"),clock=node("div","bigTimer"),label=node("div","sub"),next=node("p","muted"),help=node("details","runnerHelp"),desc=node("div","help"),counter=node("div","caption");
+ help.append(node("summary","","Anleitung"),desc);
+ const play=button("Start",toggle,"main"),skip=button("Phase überspringen",()=>{if(pos<phases.length){pos++;jump()}},"wide");
+ root.append(counter,heading,clock,label,help,next,play,skip);
+ function draw(){
+ const phase=phases[pos];if(!phase){finishRun();return}
+ if(shown!==pos){
+ shown=pos;counter.textContent="Phase "+(pos+1)+" von "+phases.length;
+ heading.textContent=phase.title;label.textContent=phase.label;
+ const x=xs[phase.i];help.hidden=!x;help.open=false;desc.replaceChildren();
+ help.ontoggle=()=>{
+ desc.replaceChildren();
+ if(x&&help.open){attachClip(desc,x);desc.append(node("p","",hintFor(x)))}
+ };
+ next.textContent=phases[pos+1]?"Danach · "+phases[pos+1].title:"Letzte Phase";
+ }
+ clock.textContent=fmtSec(Math.ceil(ms/1000))
+ }
+ function jump(){
+ if(!phases[pos]){finishRun();return}
+ ms=phases[pos].s*1000;if(end)end=Date.now()+ms;draw()
+ }
+ function toggle(){
+ if(end){ms=Math.max(0,end-Date.now());end=0;play.textContent="Fortsetzen"}
+ else{if(!load(metaKey("startedAt")))save(metaKey("startedAt"),Date.now());end=Date.now()+ms;play.textContent="Anhalten"}
+ draw()
+ }
+ function update(){
+ if(!end||stopped)return;
+ ms=end-Date.now();
+ if(ms<=0){
+ const old=pos;
+ while(ms<=0&&pos<phases.length){pos++;if(phases[pos])ms+=phases[pos].s*1000}
+ if(pos!==old){end=Date.now()+ms;beep();haptic()}
+ }
+ draw()
+ }
+ function stop(){stopped=true;clearInterval(loop)}
+ function finishRun(){
+ if(stopped)return;stop();
+ root.replaceChildren(node("h2","","Intervalle beendet"),node("p","muted","Markiere nur die tatsächlich absolvierten Intervalle. Die Zeit allein zählt noch nicht als Training."));
+ const choices=[];
+ for(const a of phases.filter(v=>v.r)){
+ const l=node("label","roundChoice"),cb=node("input");cb.type="checkbox";
+ l.append(cb,node("span","",a.r+". Runde · "+a.title+" · "+a.s+" s"));choices.push({cb,a});root.append(l)
+ }
+ const all=button("Alle auswählen",()=>{const check=choices.some(z=>!z.cb.checked);for(const z of choices)z.cb.checked=check;all.textContent=check?"Auswahl aufheben":"Alle auswählen"},"wide");
+ root.append(all,button("Auswahl speichern",()=>{
+ if(startKey!==sessionKey()){closeModal();return}
+ for(const {cb,a} of choices)if(cb.checked&&!done(a.i,a.r)){
+ for(const [f,v] of Object.entries({name:xs[a.i].n,reps:a.s,unit:"s",kg:"",rir:"",done:1}))save(key(a.i,a.r,f),v)
+ }
+ closeModal();resume();renderCards();if(getStats().done===getStats().total){save(metaKey("endedAt"),Date.now());summary()}
+ },"main"))
+ }
+ setRest(0);undo=null;showModal("Intervalltimer",root);draw();loop=setInterval(update,200);
+ $("modal").addEventListener("close",stop,{once:true})
+}
+
 
 function jsonFile(id,read){
  $(id).onchange=async e=>{
@@ -1228,6 +1658,8 @@ function jsonFile(id,read){
 $("addPlan").onclick=()=>$("planFile").click();
 jsonFile("planFile",data=>{
  const days=validDays(Array.isArray(data)?data:data.plan||data.days);
+ const same=book.items.find(item=>['hit9','hiit9'].includes(item.id)&&item.name===data.name&&JSON.stringify(item.days.map(({id,...d})=>d))===JSON.stringify(days.map(({id,...d})=>d)));
+ if(same){activate(same.id);return}
  const name=typeof data.name==="string"&&data.name.trim()?data.name.trim().slice(0,60):"Importierter Plan";
  const id=makeId();for(const d of days)d.id=makeId();
  const updated=validBook({active:id,items:[...book.items,{id,name,days}]});save(BOOK,JSON.stringify(updated));book=updated;activate(id)
@@ -1235,7 +1667,7 @@ jsonFile("planFile",data=>{
 function userKey(k){return k.startsWith("fitv4:")||k.startsWith("fitv4note:")}
 $("backup").onclick=()=>{
  const storage=Object.fromEntries(Object.keys(appStore).filter(userKey).map(k=>[k,load(k)]));
- download("Training_Backup_"+ymd()+".json",JSON.stringify({version:8,exportedAt:new Date().toISOString(),book,storage},null,2),"application/json")
+ download("Training_Backup_"+ymd()+".json",JSON.stringify({version:10,exportedAt:new Date().toISOString(),book,storage},null,2),"application/json")
 };
 $("restore").onclick=()=>$("restoreFile").click();
 jsonFile("restoreFile",data=>{
@@ -1243,15 +1675,15 @@ jsonFile("restoreFile",data=>{
  const entries=Object.entries(data.storage);
  if(entries.some(([k,v])=>!userKey(k)||typeof v!=="string"))throw Error("Ungültige Trainingsdaten.");
  let next;
- if([7,8].includes(data.version))next=withLevels(validBook(data.book));
+ if([7,8,9,10].includes(data.version))next=withLevels(validBook(data.book));
  else if(data.plan){
  const gym={id:"gym",name:"Mein Plan",days:validDays(data.plan)};
  next=validBook({active:"gym",items:[...book.items.filter(t=>t.id!=="gym"),gym]})
- }else throw Error("Bitte ein Backup aus Version 6, 7 oder 8 wählen.");
- if(!confirm([7,8].includes(data.version)?"Alle aktuellen Pläne und Trainingswerte durch dieses Backup ersetzen? Sichere vorher deine Daten.":"Bisherigen Studioplan und gleichnamige Trainingswerte durch das ältere Backup ersetzen? Deine anderen Pläne bleiben erhalten."))return;
+ }else throw Error("Bitte ein Backup aus Version 6, 7, 8, 9 oder 10 wählen.");
+ if(!confirm([7,8,9,10].includes(data.version)?"Alle aktuellen Pläne und Trainingswerte durch dieses Backup ersetzen? Sichere vorher deine Daten.":"Bisherigen Studioplan und gleichnamige Trainingswerte durch das ältere Backup ersetzen? Deine anderen Pläne bleiben erhalten."))return;
  const before=Object.entries(appStore).filter(([k])=>userKey(k)||k===BOOK);
  try{
- if([7,8].includes(data.version))for(const [k] of before)if(userKey(k))appStore.removeItem(k);
+ if([7,8,9,10].includes(data.version))for(const [k] of before)if(userKey(k))appStore.removeItem(k);
  appStore.setItem(BOOK,JSON.stringify(next));for(const [k,v] of entries)appStore.setItem(k,v)
  }catch(e){
  for(const k of Object.keys(appStore))if(userKey(k)||k===BOOK)appStore.removeItem(k);
@@ -1261,8 +1693,8 @@ jsonFile("restoreFile",data=>{
  book=next;invalidateHistory();activate(book.active)
 });
 $("csv").onclick=()=>{
- const rows=[["Datum","Plan","Tag","Übung","Satz","kg","Wdh.","Je Seite","RIR","PR","Erledigt"]];
- workouts[currentDay].forEach((x,i)=>{for(let s=1;s<=x.s;s++)rows.push([ymd(),active.name,dayName(currentDay),x.n,s,load(key(i,s,"kg")),load(key(i,s,"reps")),x.side?"Ja":"Nein",load(key(i,s,"rir")),load(key(i,s,"pr"))==="1"?"Ja":"Nein",done(i,s)?"Ja":"Nein"])});
+ const rows=[["Datum","Plan","Tag","Übung","Satz","kg","Wert","Einheit","Je Seite","RIR","PR","Erledigt"]];
+ workouts[currentDay].forEach((x,i)=>{for(let s=1;s<=x.s;s++)rows.push([ymd(),active.name,dayName(currentDay),x.n,s,load(key(i,s,"kg")),load(key(i,s,"reps")),x.seconds?"s":"Wdh.",x.side?"Ja":"Nein",load(key(i,s,"rir")),load(key(i,s,"pr"))==="1"?"Ja":"Nein",done(i,s)?"Ja":"Nein"])});
  const csv=rows.map(r=>r.map(v=>'"'+(/^\s*[=+@-]/.test(String(v))?"'":"")+String(v).replaceAll('"','""')+'"').join(";")).join("\r\n");
  download("Training_"+ymd()+".csv","\ufeff"+csv,"text/csv;charset=utf-8")
 };
