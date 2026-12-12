@@ -1,0 +1,28 @@
+OPTIONALER ABGLEICH MIT EIGENEM SERVER
+
+Der Tracker funktioniert ohne Server. Diese Anleitung richtet sich an die Person, die den Abgleich betreibt. Es ist kein Dienst vorkonfiguriert. Für einen lokalen Test reicht Node.js ab Version 22. Es gibt keine zusätzlichen Paketabhängigkeiten.
+
+1. Im entpackten Hauptordner für jede Person genau einen neuen Code erzeugen.
+
+   node optional/server.mjs pair
+
+   Das Kommando gibt einen persönlichen Schlüssel aus. Diesen privat bewahren und nur auf den eigenen Geräten verwenden. Wer ihn besitzt, kann auf die zugehörigen Daten zugreifen und sie ändern. Er gehört weder ins Repository noch in eine öffentliche URL. Der Schlüssel ist bei Verlust nicht aus der Serverdatei wiederherstellbar.
+
+2. Lokal starten.
+
+   node optional/server.mjs
+
+   Im Browser http://127.0.0.1:8787 öffnen. Unter Mehr › Geräte abgleichen › Automatisch mit eigenem Server die lokale Adresse und den erzeugten Code eingeben. Ein zweites Browserprofil kann denselben Code zum Testen verwenden. Eine zweite Person braucht ihren eigenen Code.
+
+3. Für andere Geräte die App und den Endpunkt /api/training über einen HTTPS-Reverse-Proxy auf demselben Server verfügbar machen. Der Node-Prozess lauscht nur auf 127.0.0.1. Der Proxy muss die Methoden GET, PUT und OPTIONS, den Authorization-Header sowie die Origin-Angabe weiterleiten. Den Zugriff auf den eigentlichen Speicherordner sperren und Anfragen begrenzen. Erlaubte Website-Ursprünge vor dem Start als kommagetrennte ORIGINS setzen. Beispiel für eine POSIX-Shell mit Platzhaltern
+
+   ORIGINS="https://training.example.org,https://deinname.github.io" node optional/server.mjs
+
+   Die tatsächlichen Domains einsetzen, ohne Pfad und ohne abschließenden Schrägstrich. Verwendet die App GitHub Pages, muss nur die API beim Server laufen. Auf den Geräten unter Mehr die HTTPS-Adresse des Servers ohne Pfad eintragen. Das Öffnen einer einzelnen lokalen HTML-Datei ist für den automatischen Abgleich nicht vorgesehen.
+
+Betrieb und Grenzen
+
+• PORT ist standardmäßig 8787. TRAINING_DIR ist standardmäßig .training-v8 im Benutzerverzeichnis. Beim Erzeugen des Codes und beim Serverstart denselben Speicherordner benutzen. Dieser muss außerhalb des öffentlichen Webverzeichnisses liegen. Pro Konto liegt dort eine Datei mit der neuesten verschlüsselten Fassung. Der Dienst ist für einen einzelnen Node-Prozess vorgesehen. Sichere den Ordner regelmäßig und protokolliere keine Zugangsdaten.
+• Der Browser verschlüsselt den Datenstand mit AES-GCM und einem zufällig erzeugten Schlüssel. Der Schlüssel bleibt im Browser und ist nicht Teil der exportierten Dateien. Der Server erhält einen abgeleiteten Zugangswert sowie den verschlüsselten Datenstand. Lokale Daten sind im Browser nicht separat verschlüsselt. Der Betreiber der App muss vertrauenswürdig sein. Es gab keine unabhängige Sicherheitsprüfung.
+• Bei geöffneter App wird ungefähr alle 30 Sekunden abgeglichen. Dialoge, laufende Eingaben oder fehlende Verbindung können den Abgleich verzögern. Für die sofortige Übertragung „Jetzt abgleichen“ wählen. Unabhängige Pläne, Trainingstage und Notizen werden zusammengeführt. Bei einem Konflikt auf demselben Eintrag entscheidet die Person über die vollständige Fassung. Einstellungen, laufende Timer und der aktuell ausgewählte Plan bleiben gerätespezifisch.
+• Der Abgleich ist kein Backup. Vollständig fehlende Einträge werden ergänzt. Vor einer älteren Backup-Wiederherstellung alle Geräte trennen, damit neuere Daten nicht wieder eingespielt werden. „Gerät trennen“ entfernt die lokale Verknüpfung. Es löscht weder die Trainingswerte noch den Serverstand. Die Zuordnung einer Serverdatei zum jeweiligen Nutzer muss der Betreiber beim Erzeugen privat dokumentieren und bei Bedarf auf dem Server entfernen.

@@ -1,0 +1,42 @@
+TRAINING TRACKER 8
+
+App weitergeben
+
+1. Sichere in deiner bisherigen App unter Mehr › Export & Backup alle Daten.
+2. Entpacke die ZIP-Datei. Für dein bestehendes GitHub-Pages-Projekt ersetzt du im bisherigen Veröffentlichungsordner die sechs Dateien index.html, sw.js, manifest.json, icon-180.png, icon-192.png und icon-512.png. Die Anleitung und der Ordner optional müssen dafür nicht hochgeladen werden. Lade nie persönliche Backups, Gerätecodes oder Trainingsdaten ins Repository.
+3. Öffne deine bisherige Webadresse im selben Browser. Falls noch die alte Version erscheint, schließe die App und öffne sie nach dem Update erneut. Unter Mehr findest du die Versionsnummer.
+4. Über Mehr › App teilen gibst du die HTTPS-Adresse weiter. Auf dem iPhone lässt sich die Seite über das Teilen-Menü in Safari zum Home-Bildschirm hinzufügen. Der erste Aufruf benötigt Internet.
+
+Jede Person verwendet ihr eigenes Gerät oder Browserprofil. Wer dasselbe Browserprofil auf derselben Website verwendet, greift auf dieselben Daten zu. Auch ein zweites Projekt auf derselben Domain kann denselben Browserspeicher nutzen. Die separate HTML-Datei eignet sich zum Ausprobieren in einem Browser mit JavaScript. Vorschauprogramme auf dem Handy führen JavaScript teilweise nicht aus.
+
+Trainieren
+
+• Tippe zuerst auf Zu Hause oder Studio und dann auf eine Stufe. Unter Details & Übungen findest du den Wochenplan und die benötigten Geräte. Tippe auf die Stufenbezeichnung, um zu starten. Mit Pläne kannst du jederzeit wechseln.
+• Die drei Heimpläne umfassen je sieben Tage. Die neuen Studiopläne enthalten zwei, drei oder vier Trainingstage. Die Zeiten sind Richtwerte einschließlich Aufwärmen und Pausen. Der ursprüngliche Studioplan ist separat erhalten und kann länger dauern.
+• Wähle einen Wochentag, um die zugehörige Einheit heute zu absolvieren. Gespeichert wird das tatsächliche Trainingsdatum. Kontrolliere die ausgeführten Wiederholungen und das Gewicht vor „Satz fertig“.
+• Das i öffnet die Anleitung. „Tauschen“ gilt für die heutige Einheit und ist möglich, bevor du den ersten Satz dieser Übung speicherst. Individuelle Umbauten am Plan sind unter Pläne › Details & Übungen › Bearbeiten möglich.
+• Die automatischen Ziele verwenden frühere vollständige Einheiten derselben Übung an derselben Planposition. Bei zwei vollständigen Einheiten am oberen Wiederholungsziel mit mindestens zwei Wiederholungen in Reserve je Satz kann die App etwas mehr Gewicht vorschlagen. RIR bedeutet Wiederholungen in Reserve. Du kannst alle Vorgaben ändern oder unter Mehr abschalten. Die App wechselt deine Stufe nicht selbstständig.
+• Unter Mehr › Kraftentwicklung zeigt das Diagramm Tagesbestwerte je Übungsname. Vergleiche nur dieselbe Ausführung und Belastung. Bei wechselnden Bändern oder Maschinen hilft eine Notiz zur Einstellung.
+
+Nur einen Plan weitergeben
+
+Wähle Pläne › Details & Übungen › Plan teilen. Bei eigenen Plänen steht die Schaltfläche direkt am Plan. Die JSON-Datei enthält die Planung einschließlich selbst verfasster Übungsanleitungen und archivierter Übungen. Trainingswerte und persönliche Notizen werden weggelassen. Empfänger wählen Pläne › Plan importieren.
+
+Eigene Geräte abgleichen
+
+• Ohne Server öffnest du Mehr › Geräte abgleichen. Sichere zuerst ein Backup auf beiden Geräten. Übertrage die Abgleichdatei zum Beispiel über iCloud Drive. Wähle auf dem zweiten Gerät Datei zusammenführen. Wenn beide Geräte eigene Änderungen enthalten, sende das zusammengeführte Ergebnis zurück. Bei Konflikten wählst du die gewünschte Fassung des Plans, der Notiz oder der gesamten Tageseinheit. Der Datei-Abgleich ergänzt vorhandene Einträge. Vollständig fehlende Einträge gelten nicht als Löschauftrag.
+• Abgleichdateien und Backups enthalten persönliche Daten im Klartext und sind nur für deine eigenen Geräte bestimmt. Eine Backup-Wiederherstellung ersetzt den aktuellen Stand. Browserwechsel oder das Löschen von Websitedaten können Daten entfernen.
+• Für automatischen Abgleich lies optional/Server.txt. Dafür ist ein eigener, erreichbarer Server nötig. GitHub Pages allein reicht dafür nicht aus.
+
+Grundlagen
+
+Trainingsumfang und Steigerungsregeln sind Entscheidungen für diese Vorlagen. Sie ersetzen keine individuelle Trainingsbetreuung. Nutze eine geeignete Landmine-Halterung oder wähle eine andere Übung. Ein Aufsatz zum bloßen Abstellen der Langhantel genügt nicht.
+
+NHS, Strength exercises
+https://www.nhs.uk/live-well/exercise/strength-exercises/
+Mayo Clinic, Weight training
+https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/weight-training/art-20045842
+ACSM, Progression models in resistance training for healthy adults
+https://pubmed.ncbi.nlm.nih.gov/19204579/
+GitHub, What is GitHub Pages?
+https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages
