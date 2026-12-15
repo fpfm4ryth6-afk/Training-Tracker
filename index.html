@@ -13,7 +13,8 @@
 <title>Training Tracker</title>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#131e37;--blue:#204fea;--pale:#eaf0ff;--muted:#5d6b84;--line:#e2e7f0;--paper:#f5f7fb;--green:#06785a;--shadow:0 3px 12px #20355706,0 1px 3px #142b5004}
-body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;overscroll-behavior-y:none}
+html{height:100%;overflow:hidden}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;overscroll-behavior-y:none;display:flex;flex-direction:column;height:100vh;height:100dvh;height:var(--keyboard-height,100dvh);overflow:hidden}
 [hidden]{display:none!important}
 h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-1.1px;line-height:1.15}h2{font-size:21px;letter-spacing:-.65px}h3{font-size:17px;letter-spacing:-.35px}
 button,input,textarea,select{font:inherit;color:inherit;min-width:0}button,summary{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -22,8 +23,8 @@ button:active{opacity:.68}button:disabled{opacity:.42;cursor:default}
 button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #6aa2ff;outline-offset:1px}
 svg{display:block;flex-shrink:0}input,textarea,select{font-size:16px;width:100%;border:1px solid #d5deed;background:white;border-radius:10px;padding:10px;display:block}
 textarea{resize:vertical;min-height:70px}
-main,nav,#quick{max-width:620px;margin:auto}main{padding:calc(22px + env(safe-area-inset-top)) 18px calc(124px + env(safe-area-inset-bottom))}
-main.busy{padding-bottom:calc(206px + env(safe-area-inset-bottom))}
+main,nav,#quick{max-width:620px;margin:auto}
+main{flex:1 1 0;min-height:0;width:100%;margin:0 auto;overflow-y:auto;overscroll-behavior-y:contain;padding:calc(22px + env(safe-area-inset-top)) 18px 18px;scroll-padding-top:12px;scroll-padding-bottom:12px}
 .row,.brand,.heroInfo,.titleLine,.tools,.secondary,.stepper,summary,#rest,#undo,.entry,.setbar,.values,.manage,.infoTop,.metric{display:flex;align-items:center;gap:8px}
 .row,.secondary,summary,#rest,#undo,.entry,.setbar,.manage,.infoTop{justify-content:space-between}
 header{margin-bottom:20px}.sub,.muted,.caption,.label{color:var(--muted);font-size:13px}.sub{margin-top:5px;font-size:14px}.muted{margin:14px 0;line-height:1.6}
@@ -74,7 +75,9 @@ details[open]>summary:after{transform:rotate(225deg)}
 .wide,.soft{font-size:14px;background:white;border:1px solid var(--line);margin:4px 0 10px}.soft{background:var(--pale);color:var(--blue);border:0;min-height:42px;margin:0}
 .extra summary{color:var(--muted);font-size:13px;justify-content:flex-start;font-weight:500;gap:10px}
 .extra[open]{margin-bottom:14px}.extra .value{max-width:190px;margin:10px 0}.past{background:var(--paper);font-size:13px;padding:10px;border-radius:10px;overflow-wrap:anywhere}
-footer{position:fixed;bottom:0;left:0;right:0;background:#fffffffa;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 20px #142a5407;border-top:1px solid var(--line);z-index:3}
+footer{position:relative;flex:0 0 auto;width:100%;background:#fff;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 20px #142a5407;border-top:1px solid var(--line);z-index:3}
+body.keyboard-open footer{padding-bottom:0}
+#rest button{color:inherit;white-space:nowrap;min-width:0}#clock{white-space:nowrap}
 nav{display:flex;padding:7px 10px 8px}nav button{flex:1;flex-direction:column;gap:3px;min-height:52px;font-size:12px;color:var(--muted)}
 nav button.selected{color:var(--blue)}nav button.selected svg{stroke-width:2.4}
 #rest,#undo{padding:0 15px;font-size:14px;border-bottom:1px solid var(--line)}
@@ -217,7 +220,7 @@ dialog::backdrop{background:#0b152d70}body:has(dialog[open]){overflow:hidden}
 <details class="card group"><summary>Training zurücksetzen</summary>
 <button id="uncheck">Häkchen entfernen</button><button id="clear" class="red">Heutige Werte löschen</button></details>
 <p class="muted">Deine Daten liegen in diesem Browser. Zum Weitergeben der App reicht der Link. Verschicke dein persönliches Backup nur an eigene Geräte.</p>
-<p class="muted">Training Tracker · Version 10</p>
+<p class="muted">Training Tracker · Version 10.0.2</p>
 </section>
 </main>
 <footer><div id="quick"><div id="undo" hidden><span id="saved" role="status"></span><button id="back">Rückgängig</button></div>
@@ -886,7 +889,7 @@ function page(name){
  const sel=b.dataset.page===name;b.classList.toggle("selected",sel);b.setAttribute("aria-pressed",sel);$(b.dataset.page).hidden=!sel
  }
  if(name==="training")render();if(name==="plans")renderPlans();if(name==="more")$("where").textContent=nameNow();
- tick();window.scrollTo(0,0)
+ tick();document.querySelector("main").scrollTop=0
 }
 document.querySelectorAll("nav button").forEach(b=>{b.prepend(icon(b.dataset.page,24));b.onclick=()=>page(b.dataset.page)});
 $("choose").onclick=()=>page("plans");
@@ -945,7 +948,8 @@ function renderCards(){
 }
 function reveal(selector=".open .entry"){
  requestAnimationFrame(()=>{const el=document.querySelector(selector);if(!el)return;const rect=el.getBoundingClientRect();
- if(rect.top<0||rect.bottom+(selector.startsWith(".open")?250:0)>document.querySelector("footer").getBoundingClientRect().top)el.scrollIntoView({block:selector===".help"?"center":"start"})})
+ const bounds=document.querySelector("main").getBoundingClientRect();
+ if(rect.top<bounds.top||rect.bottom+(selector.startsWith(".open")?250:0)>bounds.bottom)el.scrollIntoView({block:selector===".help"?"center":"start"})})
 }
 function valueBox(f,title,delta,lock){
  const wrap=node("div","value"),label=node("label","",title),line=node("div","stepper"),input=node("input");
@@ -1030,7 +1034,6 @@ function tick(){
  if(restEnd&&left<=0){restEnd=0;appStore.removeItem(metaKey("timer"));if(left>-3){beep();haptic()}}
  $("rest").hidden=!restEnd||view!=="training";$("undo").hidden=!undo||view!=="training";
  if(restEnd)$("clock").textContent="Pause "+fmtSec(left);
- document.querySelector("main").classList.toggle("busy",!!restEnd||!!undo)
 }
 $("back").onclick=()=>{if(undo)unmark(undo.i,undo.s)};
 $("skip").onclick=()=>setRest(0);
@@ -1704,6 +1707,21 @@ function reset(clear){
  save(metaKey("cleared"),Date.now());activate(active.id,currentDay)
 }
 $("uncheck").onclick=()=>reset(false);$("clear").onclick=()=>reset(true);
+// Keep the app shell within the visible area while the iOS keyboard is open.
+function syncKeyboardViewport(){
+ const vv=window.visualViewport,el=document.activeElement;
+ const editing=el instanceof HTMLElement&&el.matches("input:not([readonly]):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=button]):not([type=submit]),textarea:not([readonly]),[contenteditable=true]");
+ const keyboard=!!(editing&&vv&&Math.abs(vv.scale-1)<0.05&&document.documentElement.clientHeight-vv.height>100);
+ document.body.classList.toggle("keyboard-open",keyboard);
+ if(keyboard)document.body.style.setProperty("--keyboard-height",Math.round(vv.height)+"px");
+ else document.body.style.removeProperty("--keyboard-height");
+}
+window.visualViewport?.addEventListener("resize",syncKeyboardViewport);
+window.addEventListener("resize",syncKeyboardViewport);
+window.addEventListener("pageshow",syncKeyboardViewport);
+document.addEventListener("focusin",()=>requestAnimationFrame(syncKeyboardViewport));
+document.addEventListener("focusout",()=>requestAnimationFrame(syncKeyboardViewport));
+syncKeyboardViewport();
 if("serviceWorker"in navigator&&location.protocol!=="file:")window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 if(location.protocol==="https:"&&location.hostname!=="localhost"){
  $("shareApp").hidden=false;
