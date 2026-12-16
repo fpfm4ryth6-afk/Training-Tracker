@@ -216,6 +216,62 @@ dialog::backdrop{background:#0b152d70}body:has(dialog[open]){overflow:hidden}
 .stepControls{justify-content:flex-start;gap:8px;margin:5px 0}
 .stepControls input{width:76px;text-align:center}.stepControls button{font-size:13px}
 @media(max-width:370px){.muscleList{padding:0 10px}.muscleRow{font-size:13px;grid-template-columns:minmax(0,1fr) repeat(3,27px) 12px}.groupLegend{gap:7px;font-size:11px}.volumeTop{font-size:14px}.suggestion{padding:0 9px}.stepControls{gap:4px}}
+
+/* Training selection, coverage and interval totals */
+#planList .buildLinks{padding:0 15px;margin-bottom:16px;border-color:#ccdaff;background:linear-gradient(120deg,#fff,#f2f6ff)}
+.buildOption{width:100%;padding:13px 0;gap:12px;justify-content:start;text-align:left}
+.buildOption+.buildOption{border-top:1px solid #dfe7f7}
+.buildOption>svg:first-child{width:40px;height:40px;padding:8px;color:#2453d6;background:#e6eeff;border-radius:12px}
+.buildOption>svg:last-child{color:#4367c4}
+.buildOption .titleLine{flex:1}
+.buildOption .caption{margin-top:3px}
+#modal:has(.builder) #heading,#modal:has(.preview12) #heading{font-size:clamp(18px,5vw,21px)}
+.builder .weekTop,.preview12 .weekTop{margin:-4px 2px 6px}
+.builder .weekTop strong,.preview12 .weekTop strong{font-size:15px;letter-spacing:-.25px}
+.regionQuick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 11px}
+.regionPreset,.regionPick{font-size:14px;background:white;border-radius:13px;border:1px solid #dce4f3;padding:6px;min-height:43px;letter-spacing:-.12px}
+.regionPreset[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+.builder .mapCard{padding-top:10px}
+.builder .bodyFig svg{height:clamp(218px,34dvh,310px)}
+[data-zone].targeted{fill:#204fea}
+[data-zone].assisting{fill:#94b4ff}
+.regionStatus{display:grid;min-height:58px;align-content:center;gap:1px;padding:8px 4px 0;border-top:1px solid #dce6fc;margin-top:8px;text-align:center}
+.regionStatus b{color:#254bb8;font-size:14px}
+.regionStatus span,.anatomyTerm,.planExplain{display:block;color:var(--muted);font-size:13px;line-height:1.45}
+.regionList h3{margin:18px 0 7px;font-size:15px}
+.regionGrid{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.regionPick{justify-content:flex-start;padding:8px 9px;text-align:left;font-size:13px;overflow-wrap:anywhere;gap:6px;font-weight:550}
+.regionPick svg{color:transparent;border:1px solid #c1cde3;border-radius:50%;width:18px;height:18px;padding:1px}
+.regionPick[aria-pressed=true]{border-color:#9bb2ff;background:#e7eeff;color:#113eae}
+.regionPick[aria-pressed=true] svg{background:var(--blue);color:white;border-color:var(--blue)}
+.builder .sticky,.preview12 .sticky{margin-top:8px;padding-top:10px;border-top:1px solid var(--line);z-index:1}
+.setupGrid{display:grid;grid-template-columns:1fr 1.17fr;gap:9px}
+.setupGrid label.form{margin:0 0 12px}
+.setupGrid select{padding:10px 6px;background:white}
+.sessionMetrics{display:grid;grid-template-columns:repeat(3,1fr);background:linear-gradient(108deg,#143791,#284ee5);border-radius:16px;color:white;padding:14px 0}
+.sessionMetrics span{display:grid;text-align:center;align-content:center}
+.sessionMetrics span+span{border-left:1px solid #ffffff4d}
+.sessionMetrics b{font-size:21px;letter-spacing:-.65px}.sessionMetrics small{font-size:12px;color:#e3edff}
+.planExplain{margin:12px 3px}
+.coverage{padding:2px 14px}.coverage summary{font-size:14px;color:#2148be}
+.coverage .caption{margin:2px 0 12px}.coverage .figures{margin:8px auto 10px}.coverageTerm{background:var(--pale);color:#163d9e;padding:10px;border-radius:12px;margin:6px 0 12px;font-size:13px}
+.coverage b{display:flex;align-items:center;font-size:13px;gap:7px}
+.coverage b:before{content:"";height:9px;width:9px;border-radius:3px;background:#204fea}
+.coverage b+b:before,.coverage p+b:before{background:#94b4ff}
+.reviewMoves{padding:0 14px}
+.reviewMove{display:flex;align-items:flex-start;gap:11px;padding:13px 0;overflow-wrap:anywhere}
+.reviewMove+.reviewMove{border-top:1px solid #e7edf7}
+.reviewMove .num{width:30px;height:31px;border-radius:10px;font-size:12px;background:#eff4ff;color:#254dbe}
+.reviewMove .caption{font-size:13px;margin:1px 0 5px}
+.moveMuscles{display:block;font-size:12px;color:#3f5b96}
+.preview12 .form>span{display:block;margin:0 0 5px;color:#526486;font-weight:600;font-size:13px}
+.anatomyTerm{margin:0 0 10px}
+.muscleDetail .link.buildHere{display:flex;width:100%;border-top:1px solid #edf1fa}
+.intervalSummary{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;gap:5px;border-radius:13px;background:#e5edff;color:#173fa7;font-size:13px;padding:11px 12px;flex-wrap:wrap}
+.intervalsView .muscleRow{grid-template-columns:minmax(0,1fr) repeat(2,44px) 13px}
+.muscleRow{padding:6px 0}.muscleName{hyphens:auto}
+@media(min-width:500px){.regionQuick{grid-template-columns:repeat(4,1fr)}.regionGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:370px){.buildOption .titleLine b{font-size:15px}.regionPick{padding:7px 5px;font-size:12px}.regionPick svg{width:15px;height:15px}.intervalSummary{font-size:12px}.setupGrid{grid-template-columns:1fr}.muscleRow{grid-template-columns:minmax(0,1fr) repeat(3,25px) 10px;gap:3px}.builder .weekTop strong{font-size:14px}}
 </style>
 </head>
 <body>
@@ -283,7 +339,7 @@ dialog::backdrop{background:#0b152d70}body:has(dialog[open]){overflow:hidden}
 <details class="card group"><summary>Training zurücksetzen</summary>
 <button id="uncheck">Häkchen entfernen</button><button id="clear" class="red">Heutige Werte löschen</button></details>
 <p class="muted">Deine Daten liegen in diesem Browser. Zum Weitergeben der App reicht der Link. Verschicke dein persönliches Backup nur an eigene Geräte.</p>
-<p class="muted">Training Tracker · Version 11.0</p>
+<p class="muted">Training Tracker · Version 12.0</p>
 </section>
 </main>
 <footer><div id="quick"><div id="undo" hidden><span id="saved" role="status"></span><button id="back">Rückgängig</button></div>
@@ -655,6 +711,7 @@ function matchDay(d){
  return templates.find(t=>t.days.some(day=>!!d.light===!!day.light&&d.exercises.length===day.exercises.length&&d.exercises.every((x,j)=>!x.archived&&["code","s","r","p","side"].every(k=>day.exercises[j][k]===x[k]))))
 }
 function timeOf(d){
+ if(d.format==="muscle")return Math.ceil(trainingSeconds(d.exercises.filter(x=>!x.archived))/60);
  if(d.format==="hiit")return Math.ceil(intervalsFor(d.exercises.filter(x=>!x.archived)).reduce((a,p)=>a+p.s,0)/60);
  if(d.format==="hit"&&d.exercises.filter(x=>!x.archived).length===6&&d.exercises.every(x=>x.archived||x.s===1&&x.p===90))return 26;
  const t=templateOf(matchDay(d)?.id);return !t?0:d.light?t.l===0?14:18:t.mins
@@ -771,6 +828,9 @@ for(const [key,n,body,gear,help,aka,side=false] of moreMoves){
  const mode=gear.includes("2 Kurzhanteln")?"pair":gear.includes("1 Kurzhantel")?"single":/Band|band/.test(gear)?"band":/Langhantel|Kabelzug/.test(gear)?"machine":"body";
  catalog[key]=[n,gear,help,mode,side];area[key]=body;synonyms[key]=aka
 }
+// The slow knee lift shares the alternating motion of the march clip.
+catalog.kneeLift=["Knieheben im Stand","Körpergewicht","Stell dich aufrecht hin und stütze dich bei Bedarf an einer Wand ab. Hebe ein Knie langsam bis zur angenehmen Höhe, halte kurz und setze den Fuß kontrolliert ab. Wechsle die Seite. Führe die Bewegung langsamer als im Clip aus.","body",true];
+area.kneeLift="Beine";
 const holds=new Set(["farm","plank","sideplank","pulse","bear","skipping"]);
 function normalize(s){return String(s||"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").normalize("NFD").replace(/[^a-z0-9]/g,"")}
 const dictionary=new Map();
@@ -806,6 +866,7 @@ const gymVideos=new Map([
  ["Neutral-Grip Pulldown / Pull-up","neutral"],["Cable Fly","crossover"],["Hanging Leg Raise","hanging"]
 ]);
 function movementFor(x){
+ if(x.n===catalog.kneeLift[0]&&(!x.help||x.help===catalog.kneeLift[2]))return "march";
  if(gymVideos.has(x.n)&&(!x.help||x.help===gymHelp[x.n]))return gymVideos.get(x.n);
  const key=x.code||codeOf(x.n);
  if(key&&Object.hasOwn(catalog,key)&&(!x.help||x.help===catalog[key][2]||x.help.startsWith(catalog[key][2]+"\n"))&&
@@ -872,7 +933,7 @@ document.addEventListener("visibilitychange",syncClips);
 new MutationObserver(syncClips).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","open"]});
 
 
-const icons={swap:"M4 7h15l-4-4M20 17H5l4 4",
+const icons={body:"M12 2a2 2 0 1 1 0 4 2 2 0 1 1 0-4M3 7l7 2v5l-3 8m14-15-7 2v5l3 8m-7-8h4",swap:"M4 7h15l-4-4M20 17H5l4 4",
  training:"M6 4v16M3 8v8M18 4v16M21 8v8M6 12h12M1 12h2M21 12h2",
  plans:"M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M7 3v4M17 3v4M3 10h18M8 14h2M14 14h2M8 17h2",
  more:"M4 12h.2M12 12h.2M20 12h.2",
@@ -936,6 +997,7 @@ function resume(){exIndex=Math.max(0,workouts[currentDay].findIndex((_,i)=>nextS
 function activate(id,preferred){
  if(active){starting=false}place=templateOf(id)?.place??place;const updated={...book,active:id};save(BOOK,JSON.stringify(validBook(updated)));book=updated;
  active=book.items.find(p=>p.id===id);plan=active.days;
+ if(plan[0]?.format==="muscle"&&[0,1].includes(plan[0].place))place=plan[0].place;
  dayOrder=plan.filter(d=>!d.archived).map(d=>d.id);
  workouts=Object.fromEntries(plan.filter(d=>!d.archived).map(d=>[d.id,d.exercises.filter(x=>!x.archived).map(x=>todayExercise(d.id,x))]));
  const last=load("fitv7:last:"+id)||(id==="gym"&&load("fitv5:lastDayDate")===ymd()?load("fitv5:lastDay"):"");
@@ -968,27 +1030,32 @@ $("modal").onclick=e=>{if(e.target===$("modal")&&e.clientY<$("modal").getBoundin
 function render(){
  $("today").textContent=new Intl.DateTimeFormat("de-DE",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
  $("choose").replaceChildren(icon(templateOf(active.id)?.place===0?"house":"plans",17),node("span","",templateOf(active.id)?LEVELS[templateOf(active.id).l]:active.id==="hit9"?"HIT · Kraft":active.id==="hiit9"?"HIIT":active.name),icon("down",15));
- const days=$("days");days.replaceChildren();
+ const days=$("days");days.replaceChildren();days.hidden=dayOrder.length===1&&["hiit","muscle"].includes(dayInfo(currentDay).format);
  const auto=dayOrder.length<=7&&new Set(dayOrder.map(d=>dayInfo(d).weekday)).size===dayOrder.length&&dayOrder.every(d=>dayInfo(d).weekday>=0);
  dayOrder.forEach((id,i)=>{
  const d=dayInfo(id),b=button(auto?weekday(d).slice(0,2):d.name,()=>chooseDay(id),"day"+(auto?"":" long")+(id===currentDay?" active":"")+(d.weekday===new Date().getDay()?" now":""),weekday(d)+" · "+d.name);
  b.setAttribute("aria-pressed",id===currentDay);days.append(b)
  });
  const selected=days.querySelector(".active");days.scrollLeft=selected.offsetLeft-days.offsetLeft+selected.offsetWidth/2-days.clientWidth/2;
- const d=dayInfo(currentDay),xs=workouts[currentDay],std=timeOf(d);
+ const d=dayInfo(currentDay),xs=workouts[currentDay],std=d.format==="muscle"?Math.ceil(trainingSeconds(xs)/60):timeOf(d);
  $("dayTag").textContent=weekday(d)+"  ·  "+(templateOf(active.id)?(templateOf(active.id).place?"Studio":"Zu Hause"):"Tag "+(dayOrder.indexOf(currentDay)+1));
  $("dayTitle").textContent=d.name;
  const metrics=$("metrics");metrics.replaceChildren();
- for(const [k,t] of [["clock",std?std+" Min.":getStats().total+" Sätze"],["training",xs.length+(xs.length===1?" Übung":" Übungen")]]){
+ for(const [k,t] of [["clock",std?(d.format==="muscle"?"ca. ":"")+std+" Min.":getStats().total+" Sätze"],["training",xs.length+(xs.length===1?" Übung":" Übungen")]]){
  const part=node("span","metric",t);part.prepend(icon(k,16));metrics.append(part)
  }
  $("prep").hidden=!std;
  $("prep").querySelector("summary").replaceChildren(icon("prep",18),document.createTextNode(d.light?"5 Min. aufwärmen · lockerer Tag":"5 Min. aufwärmen & Zeitplan"));
  $("prepText").textContent=(d.light?"Gehe 5 Minuten locker auf der Stelle. Für die Übungen mit Pausen bleiben "+(std-6)+" Minuten und zum Ausklang eine Minute. Bewege dich ohne Druck. Du kannst heute auch ganz pausieren.":"Wärme dich 5 Minuten mit zügigem Gehen auf. Plane "+(std-8)+" Minuten für alle Übungen inklusive Pausen und Wechseln ein. Zum Ausklang bleiben 3 Minuten. Wähle das Gewicht so, dass noch zwei saubere Wiederholungen möglich wären. Falls du mehr Pause brauchst, lass den letzten Satz aus. Nach 30 Minuten ist Schluss.")+(xs.some(x=>x.mode==="band")?" Prüfe die Bänder vorab auf Risse und sicheren Halt.":"")+(xs.some(x=>x.code==="land")?" Für das Landmine-Drücken brauchst du eine geeignete Halterung. Öffne vorab die Übungshilfe.":"");
+ if(d.format==="muscle"){
+ $("prepText").textContent="Starte mit 5 Minuten lockerem Aufwärmen. Für die Übungen mit Pausen und Wechseln sind etwa "+(std-8)+" Minuten vorgesehen. Wähle eine Last, bei der du noch zwei saubere Wiederholungen schaffen würdest. Plane bei einseitigen Übungen beide Seiten vor der Pause ein. Nimm dir bei Bedarf mehr Zeit. Zum Abschluss 3 Minuten locker bewegen."+(xs.some(x=>x.mode==="band")?" Prüfe die Bänder vor dem Training auf Schäden.":"");
+ }
  specialUI(d,xs);renderCards()
 }
+function isIntervalDay(){return dayInfo(currentDay).format==="hiit"}
+function progressText(st){return st.done+" von "+st.total+(isIntervalDay()?(st.total===1?" Intervall":" Intervallen"):(st.total===1?" Satz":" Sätzen"))}
 function renderCards(){
- const st=getStats();$("fill").style.width=100*st.done/st.total+"%";$("progress").textContent=st.done+" von "+st.total+(st.total===1?" Satz":" Sätzen");
+ const st=getStats();$("fill").style.width=100*st.done/st.total+"%";$("progress").textContent=progressText(st);
  const root=$("exercises");root.replaceChildren();
  workouts[currentDay].forEach((x,i)=>{
  const open=expanded&&i===exIndex,card=node("article","card"+(open?" open":"")),head=node("div","entry"),n=sessionSets(ymd(),currentDay,i).length;
@@ -1032,11 +1099,11 @@ function valueBox(f,title,delta,lock,adaptive=null){
 function workPanel(x){
  const w=node("div","inside"),bar=node("div","setbar"),chips=node("div","chips"),lock=done(exIndex,setIndex);
  for(let s=1;s<=x.s;s++){
- const saved=done(exIndex,s),b=button(String(s),()=>{setIndex=s;renderCards()},"chip"+(saved?" ok":"")+(s===setIndex?" on":""),"Satz "+s+(saved?", erledigt":""));
+ const saved=done(exIndex,s),b=button(String(s),()=>{setIndex=s;renderCards()},"chip"+(saved?" ok":"")+(s===setIndex?" on":""),(isIntervalDay()?"Runde ":"Satz ")+s+(saved?", erledigt":""));
  b.setAttribute("aria-pressed",s===setIndex);if(saved)b.replaceChildren(icon("check",16));chips.append(b)
  }
  requestAnimationFrame(()=>{let b=chips.querySelector(".on");if(b)chips.scrollLeft=b.offsetLeft-chips.offsetLeft-chips.clientWidth/2});
- bar.append(node("span","","Satz "+setIndex+" von "+x.s),chips);w.append(bar);
+ bar.append(node("span","",(isIntervalDay()?"Runde ":"Satz ")+setIndex+" von "+x.s),chips);w.append(bar);
  const suggestion=lock?null:adapt(exIndex);
  const values=node("div","values"),kg=valueBox("kg",x.mode==="pair"?"kg je Hantel":x.code==="land"?"Zusatzgewicht (kg)":"Gewicht (kg)",loadStep(x),lock,suggestion);
  kg.hidden=!weighted(x);values.append(kg,valueBox("reps",x.seconds?(x.side?"Sekunden je Seite":"Sekunden"):x.side?"Wdh. je Seite":"Wiederholungen",1,lock,suggestion));w.append(values);
@@ -1052,7 +1119,7 @@ function workPanel(x){
  const p=node("div","past","Zuletzt am "+dateText(prev.date)+" · "+setText(prev.sets,x));
  extra.append(p);sum.lastChild.textContent="Notiz & RIR · Verlauf"
  }
- const end=button(lock?"Satz bearbeiten":"Satz fertig",finish,lock?"soft":"main");end.id="doneBtn";end.prepend(icon(lock?"pen":"check",20));const toggle=button("Tauschen",swapMenu,"change");toggle.prepend(icon("swap",16));extras.append(extra,toggle);w.append(extras,end);return w
+ const end=button((isIntervalDay()?"Intervall":"Satz")+(lock?" bearbeiten":" fertig"),finish,lock?"soft":"main");end.id="doneBtn";end.prepend(icon(lock?"pen":"check",20));const toggle=button("Tauschen",swapMenu,"change");toggle.prepend(icon("swap",16));extras.append(extra,toggle);w.append(extras,end);return w
 }
 
 
@@ -1070,11 +1137,11 @@ function finish(){
  if(rir&&(!/^\d+(?:[.,]\d+)?$/.test(rir)||number(rir)>5)){alert("Die Wiederholungen in Reserve müssen zwischen 0 und 5 liegen.");return}
  lastClick=Date.now();persistSet();if(!load(metaKey("startedAt")))save(metaKey("startedAt"),lastClick);
  save(key(exIndex,setIndex,"name"),ex().n);save(key(exIndex,setIndex,"unit"),ex().seconds?"s":"wdh");
- save(key(exIndex,setIndex,"work"),dayInfo(currentDay).light||dayInfo(currentDay).format==="hiit"?"no":"yes");
+ save(key(exIndex,setIndex,"work"),dayInfo(currentDay).format==="hiit"?"hiit":dayInfo(currentDay).light?"no":"yes");
  save(key(exIndex,setIndex,"mode"),ex().mode||"legacy");save(key(exIndex,setIndex,"side"),ex().side?"1":"0");
  const pr=detectPR(exIndex,setIndex);
  if(pr)save(key(exIndex,setIndex,"pr"),"1");save(key(exIndex,setIndex,"done"),"1");
- undo={i:exIndex,s:setIndex,until:Date.now()+8500};$("saved").textContent=pr?"Neuer Rekord":"Satz "+setIndex+" gespeichert";haptic();
+ undo={i:exIndex,s:setIndex,until:Date.now()+8500};$("saved").textContent=pr?"Neuer Rekord":(isIntervalDay()?"Runde ":"Satz ")+setIndex+" gespeichert";haptic();
  const pause=ex().p;info=-1;
  if(dayInfo(currentDay).format==="hiit"){
  const start=exIndex;
@@ -1109,8 +1176,8 @@ $("less").onclick=()=>setRest(Math.ceil((restEnd-Date.now())/1000)-30);
 $("longer").onclick=()=>setRest(Math.ceil((restEnd-Date.now())/1000)+30);
 function summary(){
  const st=getStats(),card=node("div","card result"),start=number(load(metaKey("startedAt"))),improved=increasedWeightToday().details;
- card.append(node("h3","",dayName(currentDay)),node("div","percent",Math.round(st.done/st.total*100)+" %"),node("p","",st.done+" von "+st.total+" Sätzen"),node("p","muted","Volumen "+fmtNum(st.vol)+" kg · "+st.prs+" Rekorde"));
- if(start)card.append(node("p","muted","Ab dem ersten gespeicherten Satz · "+fmtSec(((number(load(metaKey("endedAt")))||Date.now())-start)/1000)+" Min."));
+ card.append(node("h3","",dayName(currentDay)),node("div","percent",Math.round(st.done/st.total*100)+" %"),node("p","",progressText(st)),node("p","muted",isIntervalDay()?"Aktive Zeit · "+fmtSec(workouts[currentDay].reduce((t,x,i)=>t+sessionSets(ymd(),currentDay,i).reduce((a,s)=>a+s.reps,0),0))+" Min.":"Volumen "+fmtNum(st.vol)+" kg · "+st.prs+" Rekorde"));
+ if(start)card.append(node("p","muted","Trainingszeit · "+fmtSec(((number(load(metaKey("endedAt")))||Date.now())-start)/1000)+" Min."));
  for(const d of improved)card.append(node("p","",d.name+" · "+fmtNum(d.from)+" → "+fmtNum(d.to)+" kg"));
  showModal(st.done===st.total?"Training geschafft":"Zusammenfassung",card,button("Fertig",closeModal,"main"))
 }
@@ -1145,8 +1212,8 @@ window.addEventListener("storage",e=>{if(e.key===null||e.key.startsWith("fitv4:"
 
 
 function renderPlans(){
- const root=$("planList");root.replaceChildren(levelSelector());
- $("planSubtitle").textContent=starting?"Wo trainierst du? Wähle danach deine Stufe.":"Wähle deine Stufe oder öffne einen eigenen Plan.";
+ const root=$("planList");root.replaceChildren(builderLinks(),levelSelector());
+ $("planSubtitle").textContent="Erstelle ein Training oder wähle einen fertigen Plan.";
  const special=node("div","shortPlans");
  for(const id of ["hit9","hiit9"]){
  const a=book.items.find(p=>p.id===id);if(!a)continue;
@@ -1160,13 +1227,13 @@ function renderPlans(){
  more.append(planActions(a));card.append(pick,more);special.append(card)
  }
  root.append(node("h3","subTitle","Intensivtraining"),special);
- const other=book.items.filter(a=>!templateOf(a.id)&&!["hit9","hiit9"].includes(a.id));
+ const other=book.items.filter(a=>!templateOf(a.id)&&!["hit9","hiit9"].includes(a.id)).reverse();
  if(other.length)root.append(node("h3","subTitle","Weitere Pläne"));
  for(const a of other){
  const card=node("div","card"+(a.id===active.id&&!starting?" open":""));
  const pick=button("",()=>activate(a.id),"pick"),mark=node("span","num"),title=node("span","titleLine");
  const n=a.days.filter(d=>!d.archived).length;
- mark.append(icon("plans"));title.append(node("b","",a.name),node("span","caption",n+(n===1?" Tag":" Tage")+(a.id===active.id&&!starting?" · Aktiv":" · Plan auswählen")));
+ mark.append(icon("plans"));title.append(node("b","",a.name),node("span","caption",(a.days.length===1&&a.days[0].format==="muscle"?"ca. "+timeOf(a.days[0])+" Min.":n+(n===1?" Tag":" Tage"))+(a.id===active.id&&!starting?" · Aktiv":" · Plan auswählen")));
  pick.append(mark,title,icon(a.id===active.id&&!starting?"check":"right",19));
  card.append(pick,planActions(a));root.append(card)
  }
@@ -1271,44 +1338,81 @@ function editor(a,fresh=false){
 }
 
 
-// Muscle groups are a consistent tracking convention, not a measure of recovery.
-const groups11={
- chest:"Brust",back:"Oberer Rücken",lat:"Latissimus",shoulder:"Schultern",biceps:"Bizeps",triceps:"Trizeps",
- grip:"Unterarme",abs:"Bauch",lumbar:"Unterer Rücken",glutes:"Gesäß",quads:"Oberschenkel vorn",
- hams:"Oberschenkel hinten",inner:"Adduktoren",calf:"Waden",shin:"Schienbein"
+// The same muscle IDs drive the map, the weekly report, the builder and exercise help.
+// Surface regions indicate a movement's usual emphasis, not measured activation.
+const anatomy={
+ chest:["Brust","Großer Brustmuskel · M. pectoralis major"],
+ back:["Oberer Rücken","Trapezmuskel und Rautenmuskeln · M. trapezius, Mm. rhomboidei"],
+ lat:["Breiter Rückenmuskel","M. latissimus dorsi"],
+ shoulder:["Schultern","Deltamuskel (M. deltoideus) mit vorderem, seitlichem und hinterem Anteil, bei Außenrotation auch die Rotatorenmanschette"],
+ biceps:["Bizeps","Zweiköpfiger Oberarmmuskel · M. biceps brachii"],
+ triceps:["Trizeps","Dreiköpfiger Oberarmmuskel · M. triceps brachii"],
+ grip:["Unterarme","Finger- und Handgelenkbeuger sowie -strecker"],
+ abs:["Gerader Bauchmuskel","M. rectus abdominis"],
+ oblique:["Schräge Bauchmuskeln","M. obliquus externus abdominis und M. obliquus internus abdominis"],
+ lumbar:["Rückenstrecker","M. erector spinae · hier im Bereich der Lendenwirbelsäule"],
+ glutes:["Großer Gesäßmuskel","M. gluteus maximus"],
+ abduct:["Hüftabduktoren","Vor allem mittlerer und kleiner Gesäßmuskel · Mm. gluteus medius und minimus"],
+ flex:["Hüftbeuger","Vor allem M. iliopsoas · liegt tief, hier schematisch markiert"],
+ inner:["Adduktoren","Oberschenkelinnenseite · u. a. Mm. adductor longus, brevis und magnus"],
+ quads:["Quadrizeps","Vorderer Oberschenkel · M. quadriceps femoris"],
+ hams:["Beinbeuger","Oberschenkelrückseite · ischiocrurale Muskulatur (Hamstrings)"],
+ calf:["Waden","M. triceps surae · M. gastrocnemius und M. soleus"],
+ shin:["Vorderer Schienbeinmuskel","M. tibialis anterior · hebt den Fuß an"]
 };
+const groups11=Object.fromEntries(Object.entries(anatomy).map(([k,a])=>[k,a[0]]));
+const muscleIds=Object.keys(anatomy);
 const movementGroups=new Map();
-function muscleRule(codes,main,extra=""){
- for(const c of codes.split(" "))movementGroups.set(c,{main,extra:extra?extra.split(" "):[]})
+function muscleRule(codes,main,extra="",type="strength"){
+ for(const c of codes.split(" "))movementGroups.set(c,{main,extra:extra?extra.split(" "):[],type})
 }
-muscleRule("bench push press flat pressBand pausepush wall incline inclineDB floor pushfloor kneepush raisedpush","chest","triceps shoulder");
+muscleRule("bench press flat pressBand incline inclineDB floor","chest","triceps shoulder");
+muscleRule("push pausepush wall pushfloor kneepush raisedpush","chest","triceps shoulder abs");
 muscleRule("flyes crossover","chest","shoulder");
-muscleRule("row holdrow dbrow barrow bandrow seated padRow","back","lat biceps shoulder");
-muscleRule("pull shrug","back","shoulder");
-muscleRule("pulley neutral pullup chin","lat","back biceps");
-muscleRule("raise front cableRaise outs","shoulder");
+muscleRule("row holdrow","lat","back biceps shoulder grip");
+muscleRule("dbrow barrow","back","lat biceps shoulder grip lumbar");
+muscleRule("bandrow seated padRow","back","lat biceps shoulder grip");
+muscleRule("pull","back","shoulder");
+muscleRule("shrug","back","grip");
+muscleRule("pulley neutral pullup chin","lat","back biceps grip");
+muscleRule("raise front","shoulder");
+muscleRule("cableRaise","shoulder");
+muscleRule("outs","shoulder");
 muscleRule("rear rearDB face","shoulder","back");
 muscleRule("land ohp","shoulder","triceps abs");
 muscleRule("curl biceps hammer barcurl bayesian bandcurl","biceps","grip");
 muscleRule("kickback tri tricepsBand cableExtend ext","triceps");
 muscleRule("dip","triceps","chest shoulder");
-muscleRule("farm","grip","back abs");
-muscleRule("bug sitfloor situp reverse bicycle hanging abs","abs");
-muscleRule("taps roll plank sideplank bear","abs","shoulder");
-muscleRule("bird dog","abs","lumbar glutes");
+muscleRule("farm","grip","back abs oblique");
+muscleRule("bug","abs","oblique flex");
+muscleRule("situp reverse abs","abs");
+muscleRule("sitfloor hanging","abs","flex");
+muscleRule("bicycle","oblique","abs flex");
+muscleRule("taps roll plank bear","abs","oblique shoulder");
+muscleRule("sideplank","oblique","abduct abs shoulder");
+muscleRule("bird","abs","lumbar glutes");
+muscleRule("dog","lumbar","abs oblique glutes");
 muscleRule("bridge hip hipbar onebridge","glutes","hams");
-muscleRule("abduct clams bandwalk","glutes");
+muscleRule("abduct clams bandwalk","abduct","glutes");
 muscleRule("hinge hiphinge","hams","glutes lumbar");
-muscleRule("deadlift","glutes","quads hams lumbar");
+muscleRule("deadlift","glutes","quads hams lumbar grip");
 muscleRule("ham","hams");
-muscleRule("quad pulse","quads");
-muscleRule("squat lunge split staticsplit bulgarian steps stand air slow leg machine","quads","glutes");
-muscleRule("sumodb sideLunge","quads","glutes inner");
+muscleRule("quad","quads");
+muscleRule("pulse","quads","glutes");
+muscleRule("squat stand air slow leg machine sumodb","quads","glutes inner");
+muscleRule("lunge split staticsplit bulgarian steps","quads","glutes abduct");
+muscleRule("sideLunge","quads","glutes inner abduct");
 muscleRule("hipad","inner");
 muscleRule("calf calves","calf");
 muscleRule("ankleup","shin");
-// Mobility and conditioning do not add lifting sets.
-muscleRule("cat turn rock ankle slide burpeeJump march jack skater mountain jumpjack burpee skipping","");
+muscleRule("kneeLift","flex","abs abduct");
+muscleRule("march","flex","quads calf abs abduct","conditioning");
+muscleRule("jack jumpjack","abduct","inner shoulder calf quads","conditioning");
+muscleRule("skater","glutes","abduct quads hams inner calf oblique","conditioning");
+muscleRule("mountain","flex","abs oblique shoulder quads","conditioning");
+muscleRule("burpee burpeeJump","quads","glutes calf abs shoulder triceps","conditioning");
+muscleRule("skipping","calf","quads shoulder grip","conditioning");
+muscleRule("cat turn rock ankle slide","","","mobility");
 const prefKey="fitv11:settings";
 function getPrefs(){
  try{
@@ -1338,23 +1442,26 @@ function roleHint(host,x){
  const role=roleFor(x.n);
  if(!role?.main)return;
  const info=node("div","roleHint");
- info.append(node("strong","","Hauptmuskel · "+groups11[role.main]));
+ const code=muscleCode(x.n);
+ const focus={front:"Vorderer Deltamuskel",land:"Vorderer Deltamuskel",raise:"Seitlicher Deltamuskel",cableRaise:"Seitlicher Deltamuskel",rear:"Hinterer Deltamuskel",rearDB:"Hinterer Deltamuskel",face:"Hinterer Deltamuskel",outs:"Außenrotatoren der Schulter"};
+ info.append(node("strong","","Schwerpunkt · "+(focus[code]||groups11[role.main])));
  if(role.extra.length)info.append(node("span","","Beteiligt · "+role.extra.map(k=>groups11[k]).join(", ")));
  host.append(info)
 }
-function muscleWeek(now=new Date()){
+function muscleWeek(now=new Date(),interval=dayInfo(currentDay)?.format==="hiit"){
  const start=new Date(now);start.setHours(12,0,0,0);start.setDate(start.getDate()-(start.getDay()+6)%7);
  const end=new Date(start);end.setDate(end.getDate()+6);
  const from=ymd(start),until=ymd(end),today=ymd(now);
  const byDay=new Map(plan.map(d=>[d.id,d])),base={plan:0,done:0};
- const data=Object.fromEntries(Object.keys(groups11).map(k=>[k,{...base,assist:{...base},lines:new Map()}]));
- const custom=new Set(),unknown={...base},totals={...base};
- function tally(n,count,kind){
+ const data=Object.fromEntries(muscleIds.map(k=>[k,{...base,assist:{...base},lines:new Map(),interval}]));
+ const custom=new Set(),unknown={...base},totals={...base},seconds={...base};
+ function tally(n,count,kind,duration){
   const role=roleFor(n);
   if(!movementGroups.has(muscleCode(n)))custom.add(n);
+  if(interval){totals[kind]+=count;seconds[kind]+=count*duration}
   if(!role){unknown[kind]+=count;return}
-  if(!role.main)return;
-  totals[kind]+=count;
+  if(!role.main||!interval&&role.type==="conditioning")return;
+  if(!interval)totals[kind]+=count;
   for(const id of [role.main,...role.extra]){
    const row=data[id],direct=id===role.main;
    (direct?row:row.assist)[kind]+=count;
@@ -1363,24 +1470,28 @@ function muscleWeek(now=new Date()){
   }
  }
  for(const d of plan){
-  if(d.archived||d.format==="hiit"||d.light)continue;
-  for(const x of d.exercises)if(!x.archived)tally(x.n,x.s,"plan");
+  if(d.archived||d.light||(d.format==="hiit")!==interval)continue;
+  for(const x of d.exercises)if(!x.archived)tally(x.n,x.s,"plan",parseRange(x.r)[0]);
  }
  for(const key of Object.keys(appStore)){
   if(!key.startsWith("fitv4:")||!key.endsWith(":done")||load(key)!=="1")continue;
   const p=key.split(":"),d=byDay.get(p[2]);
-  if(p.length!==6||!d||p[1]<from||p[1]>today||!/^\d{4}-\d\d-\d\d$/.test(p[1])||!(/^\d+$/.test(p[4])))continue;
+  if(p.length!==6||!d||p[1]<from||p[1]>today||!/^\d{4}-\d\d-\d\d$/.test(p[1])||!(/^[1-9]\d*$/.test(p[4])))continue;
   const prefix=key.slice(0,-4),tag=load(prefix+"work");
-  if(tag==="no"||(!tag&&(d.format==="hiit"||d.light)))continue;
+  // v11 stored HIIT intervals with "no". Use the day's format for legacy sessions.
+  const isInterval=tag==="hiit"||tag!=="yes"&&d.format==="hiit";
+  if(isInterval!==interval||!isInterval&&(tag==="no"||!tag&&d.light))continue;
   const name=load(prefix+"name")||d.exercises.find(x=>x.id===p[3])?.n;
-  if(name)tally(name,1,"done")
+  if(name)tally(name,1,"done",number(load(prefix+"reps")))
  }
- return {data,totals,from,until,unknown,custom}
+ return {data,totals,from,until,unknown,custom,interval,seconds}
 }
-function weekGoal(id,row){return chosenGoal(id)??row.plan}
+function weekGoal(id,row){return row.interval?null:chosenGoal(id)??row.plan}
+function weekNumber(row,key){return row[key]+(row.interval?row.assist[key]:0)}
 function groupState(id,row){
  const goal=weekGoal(id,row);
- return row.done?(goal>0&&row.done>=goal?"reached":"trained"):row.plan||goal?"planned":"idle"
+ if(row.done||row.assist.done)return goal>0&&row.done>=goal?"reached":"trained";
+ return row.plan||row.assist.plan||goal?"planned":"idle"
 }
 
 // Anatomical landmarks in a shared half-body viewBox. Both views use the same accessible list.
@@ -1395,7 +1506,9 @@ const frontZones=[
  ["biceps","M34 73L45 78Q51 90 50 103Q41 101 38 93Z"],
  ["triceps","M33 81L38 94L45 104L42 106L36 95Z"],
  ["abs","M2 88L12 89L14 98L2 99Z M2 101L14 100L14 112L2 112Z M2 114L14 114L12 126L2 125Z M2 127L12 128L10 143L2 152Z"],
- ["abs","M16 90L28 85L24 105L21 123L24 136L13 143Q17 120 16 90Z"],
+ ["oblique","M16 90L28 85L24 105L21 123L24 136L13 143Q17 120 16 90Z"],
+ ["flex","M3 154L13 145L23 139Q18 148 15 153L3 166Z"],
+ ["abduct","M25 140L29 149Q34 161 33 177L30 162Z"],
  ["inner","M2 171Q5 160 14 153L15 176L8 206Q3 194 2 171Z"],
  ["quads","M24 144Q34 166 32 193Q31 211 26 226L22 218L21 202Q24 179 19 157Z"],
  ["quads","M17 154Q24 174 19 200L16 216L11 190Z"],
@@ -1411,7 +1524,8 @@ const rearZones=[
  ["triceps","M33 75L45 78Q52 87 50 103L44 101L40 95L39 101Q34 91 33 75Z"],
  ["lat","M9 83L28 89Q27 107 21 117L17 128Q15 114 5 103Z"],
  ["lumbar","M2 103Q14 111 15 130L9 144L2 140Z M16 125L22 117L22 138L13 142Z"],
- ["glutes","M2 146Q14 144 23 139Q31 148 30 166Q21 179 2 172Z"],
+ ["abduct","M11 144L23 139Q30 146 30 158L22 151Z"],
+ ["glutes","M2 146L10 145Q23 150 30 160L30 166Q21 179 2 172Z"],
  ["hams","M4 175Q10 178 16 177L16 204L11 228Q5 204 4 175Z"],
  ["hams","M19 177Q28 175 31 168Q35 185 30 208L25 230L19 210Z"],
  ["calf","M13 243Q20 251 18 279L14 294Q4 277 9 256Z"],
@@ -1420,7 +1534,7 @@ const rearZones=[
 ];
 function bodyFigure(back,week,select){
  const half=back?rearZones:frontZones;
- const fig=node("div","bodyFig"),paths=half.map(([id,path],i)=>'<path data-zone="'+id+'" class="'+groupState(id,week.data[id])+'" d="'+path+'"/>').join("");
+ const fig=node("div","bodyFig"),paths=half.map(([id,path],i)=>'<path data-zone="'+id+'" class="'+(week?groupState(id,week.data[id]):"idle")+'" d="'+path+'"/>').join("");
  const head=back?'<path class="contour" d="M1 36L9 33L14 25"/>':'<path class="contour" d="M2 42L8 39 M1 59L10 53L20 54 M12 35L8 40"/>';
  const shape='<path d="'+outline11+'" class="silhouette"/>'+head+paths+'<path class="contour" d="M12 234Q17 239 22 233 M16 305L16 322L13 331 M4 27L9 25" />';
  fig.innerHTML='<svg viewBox="-81 0 162 354" aria-hidden="true"><g>'+shape+'</g><g transform="scale(-1 1)">'+shape+'</g></svg>';
@@ -1429,22 +1543,22 @@ function bodyFigure(back,week,select){
 }
 function editPersonalFields(week,done,selected){
  const panel=node("div","goalEditor");
- panel.append(node("p","muted","Wie viele direkte Sätze möchtest du pro Woche schaffen? Leere Felder übernehmen den Plan. Deine Ziele ändern den Trainingsplan nicht."));
+ if(!week.interval)panel.append(node("p","muted","Wie viele direkte Sätze möchtest du pro Woche schaffen? Leere Felder übernehmen den Plan. Deine Ziele ändern den Trainingsplan nicht."));
  const list=node("div","card"),entries=[];
- for(const [id,title] of Object.entries(groups11)){
+ if(!week.interval)for(const [id,title] of Object.entries(groups11)){
   const row=node("label","goalField"),field=node("input"),own=chosenGoal(id);
   field.inputMode="numeric";field.placeholder=String(week.data[id].plan);field.value=own??"";field.maxLength=3;
   field.setAttribute("aria-label",title+" · Wochenziel");field.oninput=()=>dirty=true;
   const name=node("div");name.append(node("b","",title),node("span","caption",week.data[id].plan+" im Plan"));
   row.append(name,field);list.append(row);entries.push([goalKey(id),field])
  }
- panel.append(list);
+ if(!week.interval)panel.append(list);
  const extra=[];
  if(week.custom.size){
   panel.append(node("h3","","Eigene Übungen"),node("p","muted","Wähle für jede eigene Übung einen Hauptmuskel. Die Zuordnung gilt für diesen Namen in allen Plänen."));
   for(const name of week.custom){
    const key="own:"+name;
-   const field=form(name,pref(key)||"",()=>{},{list:[["","Noch offen"],...Object.entries(groups11),["skip","Kein Kraftsatz"]]});
+   const field=form(name,pref(key)||"",()=>{},{list:[["","Noch offen"],...Object.entries(groups11),["skip","Nicht zuordnen"]]});
    extra.push([key,field.lastChild]);panel.append(field)
   }
  }
@@ -1459,47 +1573,68 @@ function editPersonalFields(week,done,selected){
   for(const [k,el] of extra)if(el.value)prefs[k]=el.value;else delete prefs[k];
   save(prefKey,JSON.stringify(prefs));dirty=false;done()
  },"main"));
- panel.append(bar);showModal("Wochenziele",panel);
+ panel.append(bar);showModal(week.interval?"Eigene Übungen":"Wochenziele",panel);
  if(selected)requestAnimationFrame(()=>{
   const field=entries.find(([k])=>k===goalKey(selected))?.[1];
   if(field?.isConnected)field.scrollIntoView({block:"center"})
  })
 }
-function muscleView(initial){
- const week=muscleWeek(),root=node("div","muscleView");
+function muscleView(initial,interval=dayInfo(currentDay).format==="hiit"){
+ const week=muscleWeek(new Date(),interval),root=node("div","muscleView"+(interval?" intervalsView":""));
  let selected=initial||null;
  const header=node("div","weekTop"),txt=node("div");
  const weekDate=d=>new Intl.DateTimeFormat("de-DE",{day:"2-digit",month:"2-digit"}).format(new Date(d+"T12:00:00"));
  txt.append(node("strong","",weekDate(week.from)+" – "+weekDate(week.until)),node("span","caption",active.name));
- function edit(){editPersonalFields(week,()=>muscleView(selected),selected)}
- const goals=button("Ziele",edit,"goalLink","Wochenziele bearbeiten");goals.prepend(icon("pen",15));header.append(txt,goals);
+ function edit(){editPersonalFields(week,()=>muscleView(selected,interval),selected)}
+ const goals=button("Ziele",edit,"goalLink","Wochenziele bearbeiten");goals.prepend(icon("pen",15));header.append(txt);if(!interval)header.append(goals);
+ root.append(header);
+ const types=new Set(plan.filter(d=>!d.archived&&!d.light).map(d=>d.format==="hiit"));
+ if(types.size>1){
+  const tabs=node("div","switcher");
+  for(const [kind,title] of [[false,"Kraftsätze"],[true,"HIIT"]]){
+   const b=button(title,()=>muscleView(selected,kind),kind===interval?"picked":"");
+   b.setAttribute("aria-pressed",kind===interval);tabs.append(b)
+  }
+  root.append(tabs)
+ }
+ if(interval){
+  const banner=node("div","intervalSummary");
+  banner.append(node("strong","",week.totals.done+" / "+week.totals.plan+" Intervalle"),node("span","",fmtSec(week.seconds.done)+" / "+fmtSec(week.seconds.plan)+" Min. aktiv"));
+  root.append(banner)
+ }
  const card=node("div","card mapCard"),figures=node("div","figures"),legend=node("div","groupLegend");
  figures.append(bodyFigure(false,week,select),bodyFigure(true,week,select));
- for(const [c,t] of [["planned","Geplant"],["trained","Trainiert"],["reached","Ziel erreicht"]])legend.append(node("span",c,t));
+ for(const [c,t] of [["planned","Geplant"],["trained","Trainiert"],["reached","Ziel erreicht"]])if(!interval||c!=="reached")legend.append(node("span",c,t));
  const detail=node("div","muscleDetail");detail.setAttribute("aria-live","polite");detail.hidden=true;
- card.append(figures,legend,node("p","mapNote","Die Farben zeigen direkte Sätze. Tippe auf einen Muskel, um die Übungen zu sehen."));
+ card.append(figures,legend,node("p","mapNote",interval?"Markiert sind alle beteiligten Muskeln. Tippe auf eine Region für die Intervalle.":"Auch mittrainierte Muskeln sind markiert. Nur direkte Sätze zählen zum Ziel."));
  const total=node("div","volumeTop"),done=week.totals.done,planned=week.totals.plan;
  total.append(node("span","","Arbeitssätze"),node("strong","",done+" erledigt · "+planned+" geplant"));
- root.append(header,card,detail,total);
+ root.append(card,detail);
+ if(interval)total.replaceChildren(node("span","","HIIT · Beteiligung"),node("strong","","Intervalle je Muskelgruppe"));
+ root.append(total);
  const table=node("div","card muscleList");
- const rows=Object.keys(groups11).sort((a,b)=>Number(!!(week.data[b].plan||week.data[b].done||chosenGoal(b)))-Number(!!(week.data[a].plan||week.data[a].done||chosenGoal(a))));
+ const rank=id=>{const x=week.data[id];return x.done||x.plan||weekGoal(id,x)?2:x.assist.done||x.assist.plan?1:0};
+ const rows=muscleIds.slice().sort((a,b)=>rank(b)-rank(a));
  const label=node("div","muscleRow columnHead");
- for(const t of ["Muskelgruppe","Ist","Plan","Ziel",""])label.append(node("span","",t));table.append(label);
+ for(const t of (interval?["Muskelgruppe","Ist","Plan",""]:["Muskelgruppe","Ist","Plan","Ziel",""]))label.append(node("span","",t));table.append(label);
  for(const id of rows){
-  const x=week.data[id],g=weekGoal(id,x);
+  const x=week.data[id],g=weekGoal(id,x),a=weekNumber(x,"done"),b=weekNumber(x,"plan");
   const row=button("",()=>select(id,true),"muscleRow");
   row.dataset.region=id;row.setAttribute("aria-pressed","false");
-  row.setAttribute("aria-label",groups11[id]+", "+x.done+" erledigt, "+x.plan+" geplant, Ziel "+g+(x.assist.done?", bei "+x.assist.done+" weiteren Sätzen beteiligt":""));
+  row.setAttribute("aria-label",groups11[id]+", "+a+" erledigt, "+b+" geplant"+(interval?"":", Ziel "+g)+(!interval&&x.assist.done?", bei "+x.assist.done+" weiteren Sätzen beteiligt":""));
   const name=node("span","muscleName",groups11[id]),meter=node("span","muscleMeter"),fill=node("span",groupState(id,x));
-  if(x.assist.done)name.append(node("small","","Mittrainiert · "+x.assist.done+(x.assist.done===1?" Satz":" Sätze")));
-  fill.style.width=(100*Math.min(x.done/Math.max(1,g||x.plan),1))+"%";meter.append(fill);name.append(meter);
-  row.append(name,node("b",groupState(id,x),x.done),node("span","",x.plan),node("span","",g),icon("right",13));table.append(row)
+  if(!interval&&(x.assist.done||x.assist.plan))name.append(node("small","","Mittrainiert · "+x.assist.done+" / "+x.assist.plan));
+  fill.style.width=(100*Math.min(a/Math.max(1,g||b),1))+"%";meter.append(fill);name.append(meter);
+  row.append(name,node("b",groupState(id,x),a),node("span","",b));
+  if(!interval)row.append(node("span","",g));
+  row.append(icon("right",13));table.append(row)
  }
  root.append(table);
  if(week.custom.size)root.append(button(week.unknown.plan||week.unknown.done?"Eigene Übungen zuordnen":"Zuordnungen bearbeiten",edit,"soft"));
  const note=node("details","card howCount");
  note.append(node("summary","","Wie zählt die App?"),node("p","muted","Eine Woche geht von Montag bis Sonntag. Jeder aktive Trainingstag ist einmal eingeplant. Ein abgehakter Kraftsatz zählt einmal für den Hauptmuskel, auch bei Übungen je Seite. Mittrainierte Muskeln siehst du nach dem Antippen separat."),node("p","muted","Gezählt wird der aktive Plan. Bei einem Tausch nur für heute zählt die ausgeführte Übung zum Ist. Der Plan bleibt unverändert. Lockere Tage, Mobilität, Ausdauer, HIIT und nicht zugeordnete Übungen sind ausgenommen. Die Farben zeigen deine Sätze und sagen nichts über die Erholung aus."));
- root.append(note);
+ if(interval)note.replaceChildren(node("summary","","Wie zählt die App?"),node("p","muted","Jedes bestätigte Belastungsintervall zählt einmal zur Gesamtzahl und bei allen beteiligten Muskeln. Deshalb ergibt die Summe der Zeilen mehr als die Gesamtzahl. Aufwärmen, Pausen und Ausklang sind ausgenommen. Deine Kraftziele bleiben unverändert."));
+ root.append(note,button("Training nach Muskeln erstellen",()=>openBuilder(selected?[selected]:[]),"wide"));
  function select(id,scroll=false){
   selected=id;
   for(const e of root.querySelectorAll("[data-zone]"))e.classList.toggle("chosen",e.dataset.zone===id);
@@ -1510,20 +1645,23 @@ function muscleView(initial){
   head.append(node("h3","",groups11[id]),button("Schließen",()=>select(null),"link"));
   const counts=node("div","muscleCounts");
   for(const [caption,n] of [["Erledigt",row.done],["Geplant",row.plan],["Ziel",g]]){
-   const stat=node("div");stat.append(node("b","",n),node("span","caption",caption));counts.append(stat)
+   if(interval&&caption==="Ziel")continue;
+   const val=interval?weekNumber(row,caption==="Geplant"?"plan":"done"):n;
+   const stat=node("div");stat.append(node("b","",val),node("span","caption",caption));counts.append(stat)
   }
-  detail.append(head,counts);
+  detail.append(head,node("p","anatomyTerm",anatomy[id][1]),counts);
   for(const direct of [true,false]){
    const lines=[...row.lines.values()].filter(x=>x.direct===direct);
    if(!lines.length)continue;
-   const label=node("strong","",direct?"Direkt":"Mittrainiert · "+row.assist.done+" / "+row.assist.plan);
+   const label=node("strong","",direct?"Schwerpunkt":"Mittrainiert");
    label.append(node("span","","Ist / Plan"));detail.append(label);
    for(const line of lines){
     const l=node("div","groupLine");l.append(node("span","",line.n),node("b","",line.done+" / "+line.plan));detail.append(l)
    }
   }
-  if(!row.lines.size)detail.append(node("p","muted","Diese Woche ist noch kein Satz für diese Muskelgruppe geplant oder gespeichert."));
-  detail.append(button("Wochenziele bearbeiten",edit,"link"));
+  if(!row.lines.size)detail.append(node("p","muted","Diese Woche gibt es hier keine geplanten oder gespeicherten Übungen."));
+  if(!interval)detail.append(button("Wochenziele bearbeiten",edit,"link"));
+  detail.append(button("Mit diesem Muskel planen",()=>openBuilder([id]),"link buildHere"));
   if(scroll)requestAnimationFrame(()=>{
    const box=detail.getBoundingClientRect(),bounds=$("modal").getBoundingClientRect();
    if(box.top<bounds.top+60||box.bottom>bounds.bottom)$("modal").scrollTop+=box.top-bounds.top-66
@@ -1533,6 +1671,226 @@ function muscleView(initial){
  if(initial)select(initial,true)
 }
 $("muscles").onclick=$("weekMuscles").onclick=()=>muscleView();
+
+// One flexible workout. Keep the existing workouts and their saved set IDs intact.
+const regionSets=[
+ ["Oberkörper","chest back lat shoulder biceps triceps grip"],
+ ["Rumpf","abs oblique lumbar"],
+ ["Beine & Hüfte","glutes abduct flex inner quads hams calf shin"]
+];
+const focusMoves={
+ // Easy, moderate and advanced at home, then the same three in a gym.
+ chest:"wall bench pausepush press press incline",
+ back:"bandrow dbrow barrow seated seated barrow",
+ lat:"row row holdrow pulley pulley pulley",
+ shoulder:"raise raise ohp raise raise ohp",
+ biceps:"bandcurl biceps hammer curl curl barcurl",
+ triceps:"tricepsBand ext ext tri tri tri",
+ grip:"farm farm farm farm farm farm",
+ abs:"bug situp roll bug abs abs",
+ oblique:"bicycle sideplank sideplank bicycle sideplank sideplank",
+ lumbar:"dog dog dog dog dog dog",
+ glutes:"bridge hip hipbar bridge hip hipbar",
+ abduct:"abduct abduct abduct abduct abduct abduct",
+ flex:"kneeLift kneeLift kneeLift kneeLift kneeLift kneeLift",
+ inner:"hipad hipad hipad hipad hipad hipad",
+ quads:"air squat slow leg leg machine",
+ hams:"hiphinge hinge hinge ham ham hinge",
+ calf:"calf calf calf calves calves calves",
+ shin:"ankleup ankleup ankleup ankleup ankleup ankleup"
+};
+const fullMoves=[
+ "air wall bandrow hiphinge calf ankleup abduct bug",
+ "squat bench dbrow hinge calf ankleup sideplank bug",
+ "slow pausepush holdrow hinge calf ankleup sideplank bicycle",
+ "leg press seated hiphinge calves ankleup abduct bug",
+ "leg press seated hinge calves ankleup sideplank bug",
+ "machine incline pulley hinge calves ankleup sideplank bicycle"
+];
+const focusOrder="quads chest back hams lat glutes shoulder inner biceps triceps abduct calf shin grip lumbar flex abs oblique".split(" ");
+function targetCodes(selection,locationIndex,level){
+ const i=locationIndex*3+level;
+ if(selection.size===muscleIds.length)return fullMoves[i].split(" ");
+ const list=focusOrder.filter(id=>selection.has(id)).map(id=>focusMoves[id].split(" ")[i]);
+ if(list.length===1){
+  const second={chest:level?"floor":"kneepush",back:locationIndex?"shrug":"pull",lat:locationIndex?"row":null,shoulder:"rearDB",biceps:"hammer",triceps:"kickback",abs:"situp",oblique:"bicycle",glutes:"bridge",abduct:"clams",quads:locationIndex?"quad":"stand",hams:"hiphinge"}[[...selection][0]];
+  if(second&&!list.includes(second))list.push(second)
+ }
+ // Preserve a direct exercise for each focus where possible. With very large
+ // selections, remove redundant exercises only if every target stays covered.
+ if(list.length>8){
+  for(const key of ["grip","biceps","triceps","flex","lumbar","oblique","abduct","glutes","shoulder","lat","back","inner","abs","hams"]){
+   if(list.length<=8)break;
+   const remove=list.findIndex(c=>movementGroups.get(c).main===key);
+   if(remove===-1)continue;
+   const remaining=list.filter((_,idx)=>idx!==remove);
+   if([...selection].every(k=>remaining.some(c=>covers(c,k))))list.splice(remove,1)
+  }
+ }
+ return list
+}
+function covers(code,id){const r=movementGroups.get(code);return r.main===id||r.extra.includes(id)}
+function trainingSeconds(xs){
+ // 5 min warm-up + 3 min cool-down. Rest between sets; allow extra time to change equipment.
+ let seconds=480;
+ for(const [i,x] of xs.entries()){
+  const [lo,hi]=parseRange(x.r),duration=x.seconds?lo:Math.round((lo+hi)*1.5);
+  seconds+=x.s*(duration*(x.side?2:1)+6)+(x.s-1)*x.p;
+  if(i<xs.length-1)seconds+=x.p+15
+ }
+ return seconds
+}
+function makeSession(selected,loc,l){
+ if(!selected.size||[...selected].some(k=>!Object.hasOwn(anatomy,k)))throw Error("Wähle mindestens eine Muskelgruppe.");
+ const full=selected.size===muscleIds.length,codes=targetCodes(selected,loc,l);
+ const exercises=codes.map((c,i)=>{
+  const side=catalog[c][4],timed=holds.has(c),low=timed?[15,20,25][l]:side?[5,6,8][l]:c==="roll"?4:[8,8,6][l];
+  const high=timed?low:low+(l===1&&!side?4:2);
+  const rest=l===0?75:i<4?75:60;
+  const x=variant(c,2,low,high,rest);
+  if(timed)x.seconds=true;
+  return x
+ });
+ // Fit the volume to the time budget, without squeezing out breaks.
+ if(trainingSeconds(exercises)>2400){
+  for(const x of exercises.slice().reverse()){
+   if(trainingSeconds(exercises)<=2400)break;
+   x.s=1
+  }
+ }
+ for(const x of exercises){
+  if(trainingSeconds(exercises)>=2280||x.s===1||l===0&&!full)break;
+  x.s++;if(trainingSeconds(exercises)>2400)x.s--
+ }
+ const covered=muscleIds.filter(id=>codes.some(c=>covers(c,id)));
+ if([...selected].some(id=>!covered.includes(id)))throw Error("Die Übungsauswahl ist unvollständig.");
+ const direct=muscleIds.filter(k=>codes.some(c=>movementGroups.get(c).main===k));
+ const mins=Math.ceil(trainingSeconds(exercises)/60);
+ const preset=regionSets.find(([,keys])=>keys.split(" ").length===selected.size&&keys.split(" ").every(k=>selected.has(k)));
+ const title=full?"Ganzkörper":preset?preset[0]:muscleIds.filter(k=>selected.has(k)).slice(0,2).map(k=>groups11[k]).join(" & ")+(selected.size>2?" + "+(selected.size-2):"");
+ const name=(title+" · "+LEVELS[l]+" · "+(loc?"Studio":"Zu Hause")).slice(0,60);
+ return {full,mins,name,covered,direct,day:{id:makeId(),weekday:-1,name:title,format:"muscle",place:loc,level:l,exercises}}
+}
+function builderLinks(){
+ const card=node("section","card buildLinks");
+ for(const [full,label,sub,ico] of [[false,"Muskeln auswählen","Auf der Körpergrafik antippen","body"],[true,"Ganzkörper","Alle Bereiche · ca. 40 Min.","clock"]]){
+  const b=button("",()=>openBuilder(full?muscleIds:[],full),"buildOption");
+  const title=node("span","titleLine");title.append(node("b","",label),node("span","caption",sub));
+  b.append(icon(ico,23),title,icon("right",16));card.append(b)
+ }
+ return card
+}
+function openBuilder(initial=[],previewNow=false){
+ const selected=new Set(initial);
+ let locationIndex=place,level=templateOf(active.id)?.l??1,editedName=null;
+ const current=dayInfo(currentDay);
+ if(current.format==="muscle"&&[0,1,2].includes(current.level))level=current.level;
+ function choose(){
+  const root=node("div","builder"),shortcuts=node("div","regionQuick"),map=node("div","card mapCard");
+  const figures=node("div","figures"),feedback=node("div","regionStatus");
+  feedback.setAttribute("aria-live","polite");
+  const reset=button("Leeren",()=>{selected.clear();refresh()},"link");
+  const bar=node("div","weekTop");bar.append(node("strong","","Was möchtest du trainieren?"),reset);
+  root.append(bar);
+  for(const [label,keys] of [["Ganzkörper",muscleIds.join(" ")],...regionSets]){
+   const ids=keys.split(" ");
+   const pick=button(label,()=>{
+    const all=ids.every(id=>selected.has(id));
+    for(const id of ids)if(all)selected.delete(id);else selected.add(id);
+    refresh()
+   },"regionPreset");
+   pick.dataset.keys=keys;shortcuts.append(pick)
+  }
+  figures.append(bodyFigure(false,null,toggle),bodyFigure(true,null,toggle));
+  map.append(figures,feedback);root.append(shortcuts,map);
+  const list=node("div","regionList");
+  for(const [heading,keys] of regionSets){
+   const wrap=node("div","regionGrid");
+   for(const id of keys.split(" ")){
+    const b=button("",()=>toggle(id),"regionPick",groups11[id]);
+    b.dataset.target=id;b.append(icon("check",16),node("span","",groups11[id]));wrap.append(b)
+   }
+   list.append(node("h3","",heading),wrap)
+  }
+  const action=button("",preview,"main");
+  const bottom=node("div","sticky");bottom.append(action);root.append(list,bottom);
+  function toggle(id){if(selected.has(id))selected.delete(id);else selected.add(id);refresh(id)}
+  function refresh(id){
+   for(const el of figures.querySelectorAll("[data-zone]"))el.classList.toggle("targeted",selected.has(el.dataset.zone));
+   for(const b of list.querySelectorAll("button"))b.setAttribute("aria-pressed",selected.has(b.dataset.target));
+   for(const b of shortcuts.children)b.setAttribute("aria-pressed",b.dataset.keys.split(" ").every(k=>selected.has(k)));
+   reset.disabled=action.disabled=!selected.size;
+   action.textContent=selected.size?"Training erstellen · "+selected.size+" "+(selected.size===1?"Bereich":"Bereiche"):"Training erstellen";
+   feedback.replaceChildren();
+   if(id)feedback.append(node("b","",groups11[id]+(selected.has(id)?" ausgewählt":" abgewählt")),node("span","",anatomy[id][1]));
+   else if(!selected.size)feedback.append(node("span","","Tippe auf die Grafik oder wähle unten aus der Liste."));
+   else feedback.append(node("b","",selected.size===muscleIds.length?"Ganzkörper":selected.size+" von "+muscleIds.length+" ausgewählt"),node("span","",selected.size===muscleIds.length?"Alle Muskelgruppen sind markiert.":muscleIds.filter(k=>selected.has(k)).map(k=>groups11[k]).join(" · ")))
+  }
+  refresh(initial.length===1&&selected.size===1&&selected.has(initial[0])?initial[0]:null);showModal("Muskeln auswählen",root)
+ }
+ function preview(){
+  const root=node("div","preview12"),settings=node("div","setupGrid"),body=node("div"),bottom=node("div","sticky");
+  const change=button("Auswahl ändern",choose,"link");
+  const top=node("div","weekTop");top.append(node("strong","",selected.size===muscleIds.length?"Ganzkörper":selected.size+" "+(selected.size===1?"Muskelgruppe":"Muskelgruppen")),change);
+  const where=form("Trainingsort",locationIndex,v=>{locationIndex=Number(v);update()},{list:[[0,"Zu Hause"],[1,"Studio"]]});
+  const difficulty=form("Stufe",level,v=>{level=Number(v);update()},{list:LEVELS.map((label,j)=>[j,label])});
+  settings.append(where,difficulty);root.append(top,settings,body,bottom);
+  let result;
+  function update(){
+   dirty=false;
+   result=makeSession(selected,locationIndex,level);
+   const {day,mins,full,direct,covered}=result;
+   const xlist=day.exercises,sets=xlist.reduce((acc,x)=>acc+x.s,0);
+   const stats=node("div","sessionMetrics");
+   for(const [n,t] of [["ca. "+mins,"Minuten"],[xlist.length,xlist.length===1?"Übung":"Übungen"],[sets,"Sätze"]]){
+    const cell=node("span");cell.append(node("b","",n),node("small","",t));stats.append(cell)
+   }
+   const name=form("Planname",editedName??result.name,v=>{editedName=v;dirty=false},{max:60});
+   const line=node("p","planExplain","Die Zeit enthält 5 Min. Aufwärmen, Pausen, Gerätewechsel und 3 Min. Ausklang.");
+   const display=node("details","card coverage"),figs=node("div","figures");
+   const mainCount=direct.filter(id=>selected.has(id)).length,other=selected.size-mainCount;
+   display.append(node("summary","",other?mainCount+" direkt · "+other+" mittrainiert":selected.size===1?"Dein Schwerpunkt":selected.size+" Schwerpunkte"));
+   const readout=node("p","coverageTerm");readout.setAttribute("aria-live","polite");readout.hidden=true;
+   function identify(id){
+    readout.hidden=false;
+    readout.replaceChildren(node("strong","",groups11[id]+" · "+(direct.includes(id)?"Schwerpunkt":covered.includes(id)?"Mittrainiert":"Nicht eingeplant")),node("span","caption",anatomy[id][1]));
+   }
+   figs.append(bodyFigure(false,null,identify),bodyFigure(true,null,identify));
+   for(const region of figs.querySelectorAll("[data-zone]")){
+    const id=region.dataset.zone;
+    region.classList.toggle("targeted",direct.includes(id));
+    region.classList.toggle("assisting",!direct.includes(id)&&covered.includes(id))
+   }
+   display.append(figs,readout);
+   for(const [title,ids] of [["Schwerpunkt",direct],["Mittrainiert",covered.filter(k=>!direct.includes(k))]]){
+    if(ids.length)display.append(node("b","",title),node("p","caption",ids.map(id=>groups11[id]).join(", ")))
+   }
+   const rows=node("div","card reviewMoves");
+   for(const [i,x] of xlist.entries()){
+    const item=node("div","reviewMove"),text=node("div"),role=roleFor(x.n);
+    text.append(node("b","",x.n),node("span","caption",x.s+" × "+target(x)+" · "+x.p+" s Pause"),node("span","moveMuscles",groups11[role.main]+(role.extra.length?" · "+role.extra.map(k=>groups11[k]).join(", "):"")));
+    item.append(node("span","num",String(i+1).padStart(2,"0")),text);rows.append(item)
+   }
+   body.replaceChildren(stats,line,display,rows,name);
+   const err=node("p","red");err.setAttribute("role","alert");
+   const confirm=button("Speichern & starten",()=>{
+    const planName=name.lastChild.value.trim();
+    if(!planName){err.textContent="Gib deinem Plan einen Namen.";name.lastChild.focus();return}
+    const existing=book.items.find(a=>a.name===planName&&a.days.length===1&&!a.days[0].archived&&a.days[0].format==="muscle"&&JSON.stringify(a.days[0].exercises)===JSON.stringify(day.exercises));
+    try{
+     const entry=existing||{id:makeId(),name:planName,days:[day]};
+     const next=validBook({items:existing?book.items:[...book.items,entry],active:entry.id});
+     save(BOOK,JSON.stringify(next));book=next;
+     dirty=false;closeModal();activate(entry.id);
+    }catch(e){err.textContent=e.message}
+   },"main");
+   bottom.replaceChildren(err,confirm)
+  }
+  update();showModal("Dein Training",root)
+ }
+ if(previewNow&&selected.size)preview();else choose()
+}
+
 
 // Compare the same set at the same position in the plan. No inferred RIR or recovery.
 function stepKey(x){return "step:"+(x.code||x.n)+":"+(x.mode||"legacy")}
@@ -1594,7 +1952,7 @@ function compareSet(x,series,idx,step,todaySet){
 }
 function adapt(i,idx=setIndex){
  const x=workouts[currentDay][i],d=dayInfo(currentDay);
- if(load(autoKey)==="off"||x.seconds||d.light||d.format==="hiit"||roleFor(x.n)?.main==="")return null;
+ if(load(autoKey)==="off"||x.seconds||d.light||d.format==="hiit"||roleFor(x.n)?.type==="conditioning"||roleFor(x.n)?.main==="")return null;
  const recent=exerciseHistory(currentDay,i,3),series=[];
  for(const a of recent){
   const pos=a.sets.find(s=>s.s===idx);if(!pos)break;
@@ -2035,10 +2393,11 @@ function specialUI(d,xs){
  $("prep").hidden=false;$("prep").querySelector("summary").textContent="HIT · So trainierst du";
  $("prepText").textContent="Wärme dich 5 Minuten auf. Nutze 4 Minuten für leichte Probesätze. Trainiere anschließend pro Übung einen fordernden Arbeitssatz mit 1–2 sauberen Wiederholungen in Reserve. Für einseitige Übungen zählen beide Seiten zusammen als ein Satz. Pausiere 90 Sekunden und plane 3 Minuten zum Ausklang ein. Lass mindestens einen Ruhetag zwischen den Einheiten.";
  }
+ $("weekMuscles").hidden=d.format==="hiit";
  if(d.format!=="hiit")return;
  $("prep").hidden=false;$("prep").querySelector("summary").textContent="HIIT · So laufen die Intervalle";
  $("prepText").textContent="Nach 5 Minuten Aufwärmen wechseln sich Belastung und Pause ab. Trainiere zügig, solange du die Bewegung kontrollierst. Gehe in den Pausen locker weiter. Nach der letzten Runde folgen 5 Minuten zum Ausklang. Lass die App beim Training geöffnet.";
- const launch=button("Intervalltimer starten",launchIntervals,"main");launch.id="runIntervals";launch.prepend(icon("clock",20));holder.append(launch)
+ const launch=button("Intervalltimer starten",launchIntervals,"main");launch.id="runIntervals";launch.prepend(icon("clock",20));holder.append(launch,button("Beteiligte Muskeln anzeigen",()=>muscleView(),"wide"))
 }
 function launchIntervals(){
  const xs=workouts[currentDay],phases=intervalsFor(xs,true),startKey=sessionKey();
@@ -2056,7 +2415,7 @@ function launchIntervals(){
  const x=xs[phase.i];help.hidden=!x;help.open=false;desc.replaceChildren();
  help.ontoggle=()=>{
  desc.replaceChildren();
- if(x&&help.open){attachClip(desc,x);desc.append(node("p","",hintFor(x)))}
+ if(x&&help.open){attachClip(desc,x);desc.append(node("p","",hintFor(x)));roleHint(desc,x)}
  };
  next.textContent=phases[pos+1]?"Danach · "+phases[pos+1].title:"Letzte Phase";
  }
@@ -2094,7 +2453,7 @@ function launchIntervals(){
  root.append(all,button("Auswahl speichern",()=>{
  if(startKey!==sessionKey()){closeModal();return}
  for(const {cb,a} of choices)if(cb.checked&&!done(a.i,a.r)){
- for(const [f,v] of Object.entries({name:xs[a.i].n,reps:a.s,unit:"s",kg:"",rir:"",work:"no",done:1}))save(key(a.i,a.r,f),v)
+ for(const [f,v] of Object.entries({name:xs[a.i].n,reps:a.s,unit:"s",kg:"",rir:"",work:"hiit",done:1}))save(key(a.i,a.r,f),v)
  }
  closeModal();resume();renderCards();if(getStats().done===getStats().total){save(metaKey("endedAt"),Date.now());summary()}
  },"main"))
@@ -2125,7 +2484,7 @@ jsonFile("planFile",data=>{
 function userKey(k){return k===prefKey||k===autoKey||k.startsWith("fitv4:")||k.startsWith("fitv4note:")}
 $("backup").onclick=()=>{
  const storage=Object.fromEntries(Object.keys(appStore).filter(userKey).map(k=>[k,load(k)]));
- download("Training_Backup_"+ymd()+".json",JSON.stringify({version:11,exportedAt:new Date().toISOString(),book,storage},null,2),"application/json")
+ download("Training_Backup_"+ymd()+".json",JSON.stringify({version:12,exportedAt:new Date().toISOString(),book,storage},null,2),"application/json")
 };
 $("restore").onclick=()=>$("restoreFile").click();
 jsonFile("restoreFile",data=>{
@@ -2133,15 +2492,15 @@ jsonFile("restoreFile",data=>{
  const entries=Object.entries(data.storage);
  if(entries.some(([k,v])=>!userKey(k)||typeof v!=="string"))throw Error("Ungültige Trainingsdaten.");
  let next;
- if([7,8,9,10,11].includes(data.version))next=withLevels(validBook(data.book));
+ if([7,8,9,10,11,12].includes(data.version))next=withLevels(validBook(data.book));
  else if(data.plan){
  const gym={id:"gym",name:"Mein Plan",days:validDays(data.plan)};
  next=validBook({active:"gym",items:[...book.items.filter(t=>t.id!=="gym"),gym]})
- }else throw Error("Bitte ein Backup aus Version 6, 7, 8, 9, 10 oder 11 wählen.");
- if(!confirm([7,8,9,10,11].includes(data.version)?"Alle aktuellen Pläne und Trainingswerte durch dieses Backup ersetzen? Sichere vorher deine Daten.":"Bisherigen Studioplan und gleichnamige Trainingswerte durch das ältere Backup ersetzen? Deine anderen Pläne bleiben erhalten."))return;
+ }else throw Error("Bitte ein Backup aus Version 6, 7, 8, 9, 10, 11 oder 12 wählen.");
+ if(!confirm([7,8,9,10,11,12].includes(data.version)?"Alle aktuellen Pläne und Trainingswerte durch dieses Backup ersetzen? Sichere vorher deine Daten.":"Bisherigen Studioplan und gleichnamige Trainingswerte durch das ältere Backup ersetzen? Deine anderen Pläne bleiben erhalten."))return;
  const before=Object.entries(appStore).filter(([k])=>userKey(k)||k===BOOK);
  try{
- if([7,8,9,10,11].includes(data.version))for(const [k] of before)if(userKey(k))appStore.removeItem(k);
+ if([7,8,9,10,11,12].includes(data.version))for(const [k] of before)if(userKey(k))appStore.removeItem(k);
  appStore.setItem(BOOK,JSON.stringify(next));for(const [k,v] of entries)appStore.setItem(k,v)
  }catch(e){
  for(const k of Object.keys(appStore))if(userKey(k)||k===BOOK)appStore.removeItem(k);
