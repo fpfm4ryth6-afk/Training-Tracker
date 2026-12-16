@@ -1,7 +1,7 @@
-// Training Tracker v10.0.2 – iOS app shell layout fix and video path compatibility.
+// Training Tracker v11.0.0 – muscle overview and per-set progression.
 const scope=self.registration.scope;
 const family='training-tracker-'+scope+'-';
-const cacheName=family+'v10.0.2';
+const cacheName=family+'v11.0.0';
 const assets=['./','./index.html','./manifest.json','./icon-180.png','./icon-192.png','./icon-512.png'].map(path=>new URL(path,scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName);
